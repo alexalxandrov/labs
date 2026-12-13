@@ -1,0 +1,10 @@
+digraph LR4F {
+  graph [rankdir=TB, splines=ortho, nodesep=0.4, ranksep=0.5, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 4. Функция с параметрами и возвращаемым значением", labelloc=t, fontsize=17];
+  node [fontname="Arial", fontsize=12, color="#24415c", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.18,0.10"];
+  edge [color="#24415c", penwidth=1.2, arrowhead=none];
+  start [shape=oval, label="Начало func(x, y)"];
+  calc [shape=box, label="Вычислить c по формуле варианта 15"];
+  ret [shape=parallelogram, fillcolor="#e7f3ec", label="Вернуть c"];
+  finish [shape=oval, label="Конец func"];
+  start -> calc -> ret -> finish;
+}

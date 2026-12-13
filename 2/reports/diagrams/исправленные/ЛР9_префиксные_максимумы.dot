@@ -1,0 +1,22 @@
+digraph LR9B {
+  graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.4, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 9. Построение префиксных максимумов", labelloc=t, fontsize=17];
+  node [fontname="Arial", fontsize=11, color="#24415c", penwidth=1.3, style="filled", fillcolor="#eef4f8", margin="0.16,0.08"];
+  edge [color="#24415c", penwidth=1.1, arrowhead=none];
+  start [shape=oval, label="Начало"];
+  init [shape=box, label="leftMax[0] = K[0]; i = 1"];
+  test [shape=diamond, fillcolor="#fff7df", label="i < N?"];
+  compare [shape=diamond, fillcolor="#fff7df", label="K[i] > leftMax[i-1]?"];
+  copy [shape=box, label="leftMax[i] = leftMax[i-1]"];
+  set [shape=box, label="leftMax[i] = K[i]"];
+  step [shape=box, label="i = i + 1"];
+  finish [shape=oval, label="Конец"];
+  start -> init;
+  init -> test;
+  test -> compare [label="да", arrowhead=normal];
+  test -> finish [label="нет", arrowhead=normal];
+  compare -> set [label="да", arrowhead=normal];
+  compare -> copy [label="нет", arrowhead=normal];
+  set -> step;
+  copy -> step;
+  step -> test [label="повтор", arrowhead=normal];
+}

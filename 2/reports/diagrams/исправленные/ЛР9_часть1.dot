@@ -1,0 +1,29 @@
+digraph LR9A {
+  graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.4, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 9. Формирование статического массива", labelloc=t, fontsize=18];
+  node [fontname="Arial", fontsize=11, color="#24415c", penwidth=1.3, style="filled", fillcolor="#eef4f8", margin="0.16,0.08"];
+  edge [color="#24415c", penwidth=1.1, arrowhead=none];
+  start [shape=oval, label="Начало"];
+  input [shape=parallelogram, fillcolor="#e7f3ec", label="Ввод N, a, b"];
+  valid [shape=diamond, fillcolor="#fff7df", label="1 <= N <= 100?"];
+  swap [shape=diamond, fillcolor="#fff7df", label="a > b?"];
+  change [shape=box, label="Поменять a и b местами"];
+  seed [shape=box, label="srand(15); i = 0"];
+  test [shape=diamond, fillcolor="#fff7df", label="i < N?"];
+  fill [shape=box, label="K[i] = int(a + (b-a)*rand()/RAND_MAX)"];
+  step [shape=box, label="i = i + 1"];
+  print [shape=parallelogram, fillcolor="#e7f3ec", label="Вывод массива K с индексами"];
+  finish [shape=oval, label="Конец"];
+  start -> input;
+  input -> valid;
+  valid -> swap [label="да", arrowhead=normal];
+  valid -> input [label="нет", arrowhead=normal];
+  swap -> change [label="да", arrowhead=normal];
+  swap -> seed [label="нет", arrowhead=normal];
+  change -> seed;
+  seed -> test;
+  test -> fill [label="да", arrowhead=normal];
+  test -> print [label="нет", arrowhead=normal];
+  fill -> step;
+  step -> test [label="повтор", arrowhead=normal];
+  print -> finish;
+}

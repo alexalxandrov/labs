@@ -1,0 +1,14 @@
+digraph LR5H {
+  graph [rankdir=TB, splines=ortho, nodesep=0.45, ranksep=0.55, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 5. Иерархия функций", labelloc=t, fontsize=18];
+  node [fontname="Arial", fontsize=12, color="#24415c", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.18,0.10"];
+  edge [color="#24415c", penwidth=1.2, arrowhead=none];
+  main [shape=box, label="main()"];
+  get [shape=box, label="GetLengths()\nВвод L1, L2, L3"];
+  comp [shape=box, label="CompAreas()\nВычисление трёх площадей"];
+  put [shape=box, label="PutAreas()\nВывод S1, S2, S3"];
+  circle [shape=box, label="CircleArea(L)\nВычисление площади одного круга"];
+  main -> get;
+  main -> comp;
+  main -> put;
+  comp -> circle;
+}

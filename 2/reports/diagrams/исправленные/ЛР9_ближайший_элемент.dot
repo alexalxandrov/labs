@@ -1,0 +1,29 @@
+digraph LR9E {
+  graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.4, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 9. Поиск ближайшего элемента", labelloc=t, fontsize=17];
+  node [fontname="Arial", fontsize=11, color="#24415c", penwidth=1.3, style="filled", fillcolor="#eef4f8", margin="0.16,0.08"];
+  edge [color="#24415c", penwidth=1.1, arrowhead=none];
+  start [shape=oval, label="Начало"];
+  check [shape=diamond, fillcolor="#fff7df", label="saddleCount = 0?"];
+  init [shape=box, label="best = 0; i = 1; bestDeviation = leftMax[0] - rightMin[0]"];
+  test [shape=diamond, fillcolor="#fff7df", label="i < N?"];
+  calc [shape=box, label="deviation = leftMax[i] - rightMin[i]"];
+  compare [shape=diamond, fillcolor="#fff7df", label="deviation < bestDeviation?"];
+  set [shape=box, label="best = i; bestDeviation = deviation"];
+  step [shape=box, label="i = i + 1"];
+  output [shape=parallelogram, fillcolor="#e7f3ec", label="Вывести K[best] и bestDeviation"];
+  count [shape=parallelogram, fillcolor="#e7f3ec", label="Вывести количество седловых точек"];
+  finish [shape=oval, label="Конец"];
+  start -> check;
+  check -> init [label="да", arrowhead=normal];
+  check -> count [label="нет", arrowhead=normal];
+  init -> test;
+  test -> calc [label="да", arrowhead=normal];
+  test -> output [label="нет", arrowhead=normal];
+  calc -> compare;
+  compare -> set [label="да", arrowhead=normal];
+  compare -> step [label="нет", arrowhead=normal];
+  set -> step;
+  step -> test [label="повтор", arrowhead=normal];
+  output -> finish;
+  count -> finish;
+}
