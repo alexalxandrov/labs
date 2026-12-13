@@ -1,3 +1,4 @@
+#include <iostream>
 int Solve(int n)
 {
     int i = 0;
