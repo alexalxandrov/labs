@@ -1,14 +1,19 @@
 #include <cmath>
+
 double maxMy(double x, double y)
 {
-    if (x > y) return x;
+    if (x > y)
+        return x;
     return y;
 }
+
 double minMy(double x, double y)
 {
-    if (x < y) return x;
+    if (x < y)
+        return x;
     return y;
 }
+
 double Razv(double x, double a, double b, int& branch)
 {
     if (x < 2)
@@ -20,23 +25,30 @@ double Razv(double x, double a, double b, int& branch)
     {
         branch = 2;
         double value = x * x * x;
-        if (std::exp(x) > value) value = std::exp(x);
-        if (1000 > value) value = 1000;
+        if (std::exp(x) > value)
+            value = std::exp(x);
+        if (1000 > value)
+            value = 1000;
         return value;
     }
     else
     {
         branch = 3;
         double first = std::sin(x) / x;
-        double second = std::pow(a, x);
-        if (x * x * x > second) second = x * x * x;
-        double third = x * std::log(x) * std::log(x);
+        double second = a * a * a;
+        if (x * x > second)
+            second = x * x;
+        double third = x * std::log(x);
+
         double value = first;
-        if (second < value) value = second;
-        if (third < value) value = third;
+        if (second < value)
+            value = second;
+        if (third < value)
+            value = third;
         return value;
     }
 }
+
 double Razm(double x, double a, double b, int& branch)
 {
     if (x < 2)
@@ -53,10 +65,10 @@ double Razm(double x, double a, double b, int& branch)
     {
         branch = 3;
         return minMy(std::sin(x) / x,
-                     minMy(maxMy(std::pow(a, x), x * x * x),
-                           x * std::log(x) * std::log(x)));
+                     minMy(maxMy(a * a * a, x * x), x * std::log(x)));
     }
 }
+
 void Execute(double x, double a, double b, int method,
              double& result, int& branch)
 {
