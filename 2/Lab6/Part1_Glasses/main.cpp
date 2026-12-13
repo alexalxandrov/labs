@@ -1,3 +1,6 @@
+#if defined(_WIN32) && !defined(win32)
+#define win32
+#endif
 #ifdef win32
 #include <windows.h>
 #endif
