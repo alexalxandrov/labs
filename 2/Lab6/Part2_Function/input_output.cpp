@@ -1,7 +1,7 @@
 #include <iostream>
 void GetData(double& x, double& a, double& b, int& method)
 {
-    std::cout << "Введите x, a и b (a должно быть больше 0): ";
+    std::cout << "Введите x, a и b: ";
     std::cin >> x >> a >> b;
     std::cout << "Способ вычисления (1 или 2): ";
     std::cin >> method;

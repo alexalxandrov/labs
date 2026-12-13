@@ -2,12 +2,12 @@ digraph LR5 {
   graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.45, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 5. Пошаговая детализация", labelloc=t, fontsize=18];
   node [fontname="Arial", fontsize=12, color="#24415c", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.18,0.10"];
   edge [color="#24415c", penwidth=1.2, arrowhead=none];
-  start [shape=oval, label="Начало"];
+  start [shape=box, style="rounded,filled", label="Начало"];
   input [shape=parallelogram, fillcolor="#e7f3ec", label="Ввод длин L1, L2, L3"];
   call1 [shape=box, label="Вызов CompAreas(L1, L2, L3)"];
   calc [shape=box, label="Для каждой длины:\nR = L / (2 * pi); S = pi * R * R"];
   output [shape=parallelogram, fillcolor="#e7f3ec", label="Вывод S1, S2, S3"];
   pause [shape=box, label="Ожидание нажатия клавиши"];
-  finish [shape=oval, label="Конец"];
+  finish [shape=box, style="rounded,filled", label="Конец"];
   start -> input -> call1 -> calc -> output -> pause -> finish;
 }

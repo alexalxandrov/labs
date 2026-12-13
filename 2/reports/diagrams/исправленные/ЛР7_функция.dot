@@ -1,20 +1,26 @@
 digraph LR7F {
-  graph [rankdir=TB, splines=ortho, nodesep=0.4, ranksep=0.45, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 7.2. Функция f(x,y)", labelloc=t, fontsize=17];
+  graph [rankdir=TB, splines=ortho, nodesep=0.4, ranksep=0.45, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 7.2. Вычисление функции z = f(x,y)", labelloc=t, fontsize=18];
   node [fontname="Arial", fontsize=11, color="#24415c", penwidth=1.3, style="filled", fillcolor="#eef4f8", margin="0.16,0.08"];
   edge [color="#24415c", penwidth=1.1, arrowhead=none];
-  start [shape=oval, label="Начало f(x,y)"];
-  first [shape=diamond, fillcolor="#fff7df", label="-1 <= x <= 4 и 1 <= y <= 2?"];
-  value1 [shape=box, label="z = sin(x^3)^2 + y"];
-  second [shape=diamond, fillcolor="#fff7df", label="-2 < x < -1 и 0 < y < 1?"];
-  value2 [shape=box, label="z = x - 3 + y"];
-  value3 [shape=box, label="z = exp(x)"];
-  finish [shape=oval, label="Возврат z; конец f"];
-  start -> first;
-  first -> value1 [label="да", arrowhead=normal];
-  first -> second [label="нет", arrowhead=normal];
-  second -> value2 [label="да", arrowhead=normal];
-  second -> value3 [label="нет", arrowhead=normal];
-  value1 -> finish;
-  value2 -> finish;
-  value3 -> finish;
+  start [shape=box, style="rounded,filled", label="Начало"];
+  input [shape=parallelogram, fillcolor="#e7f3ec", label="Получить x и y"];
+  first [shape=diamond, fillcolor="#fff7df", label="-1 <= x <= 4
+и 1 <= y <= 2?"];
+  calc1 [shape=box, label="z = sin(x^3) * sin(x^3) + y"];
+  second [shape=diamond, fillcolor="#fff7df", label="-2 < x < -1
+и 0 < y < 1?"];
+  calc2 [shape=box, label="z = x - 3 + y"];
+  calc3 [shape=box, label="z = exp(x)"];
+  output [shape=parallelogram, fillcolor="#e7f3ec", label="Вернуть z"];
+  finish [shape=box, style="rounded,filled", label="Конец"];
+  start -> input;
+  input -> first;
+  first -> calc1 [xlabel="да", arrowhead=normal];
+  first -> second [xlabel="нет", arrowhead=normal];
+  second -> calc2 [xlabel="да", arrowhead=normal];
+  second -> calc3 [xlabel="нет", arrowhead=normal];
+  calc1 -> output;
+  calc2 -> output;
+  calc3 -> output;
+  output -> finish;
 }

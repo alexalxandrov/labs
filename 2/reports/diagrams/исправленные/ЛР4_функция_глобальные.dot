@@ -1,10 +1,10 @@
 digraph LR4G {
-  graph [rankdir=TB, splines=ortho, nodesep=0.4, ranksep=0.5, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 4. Функция без параметров", labelloc=t, fontsize=17];
-  node [fontname="Arial", fontsize=12, color="#24415c", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.18,0.10"];
+  graph [rankdir=TB, splines=ortho, nodesep=0.4, ranksep=0.45, pad=0.3, bgcolor="white", fontname="DejaVu Sans", label="Лабораторная работа 4. Функция без параметров", labelloc=t, fontsize=18];
+  node [fontname="DejaVu Sans", fontsize=12, color="#24415c", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.18,0.12"];
   edge [color="#24415c", penwidth=1.2, arrowhead=none];
-  start [shape=oval, label="Начало func()"];
-  read [shape=box, label="Получить x и y из глобальных переменных"];
-  calc [shape=box, label="Вычислить c и записать в глобальную переменную"];
-  finish [shape=oval, label="Конец func"];
-  start -> read -> calc -> finish;
+  start [shape=box, style="rounded,filled", label="Начало func()"];
+  calc [shape=box, label="Получить x и y из глобальных переменных"];
+  output [shape=box, label="Вычислить c и записать в глобальную переменную"];
+  finish [shape=box, style="rounded,filled", label="Конец func"];
+  start -> calc -> output -> finish;
 }

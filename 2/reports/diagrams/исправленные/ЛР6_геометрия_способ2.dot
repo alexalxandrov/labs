@@ -1,22 +1,23 @@
-digraph LR6G2 {
-  graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.45, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 6.1. Способ 2 — вложенные if", labelloc=t, fontsize=17];
+digraph LR6M2 {
+  graph [rankdir=TB, splines=ortho, nodesep=0.4, ranksep=0.45, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 6.1. Способ 2 — вложенные разветвления", labelloc=t, fontsize=17];
   node [fontname="Arial", fontsize=11, color="#24415c", penwidth=1.3, style="filled", fillcolor="#eef4f8", margin="0.16,0.08"];
   edge [color="#24415c", penwidth=1.1, arrowhead=none];
-  start [shape=oval, label="Начало"];
+  start [shape=box, style="rounded,filled", label="Начало"];
   input [shape=parallelogram, fillcolor="#e7f3ec", label="Ввод x и y"];
-  first [shape=diamond, fillcolor="#fff7df", label="x принадлежит первому квадрату?"];
-  second [shape=diamond, fillcolor="#fff7df", label="x принадлежит второму квадрату?"];
-  arc [shape=diamond, fillcolor="#fff7df", label="Точка принадлежит верхней дуге?"];
+  left [shape=diamond, fillcolor="#fff7df", label="Точка в левом квадрате?"];
+  right [shape=diamond, fillcolor="#fff7df", label="Точка в правом квадрате?"];
+  arc [shape=diamond, fillcolor="#fff7df", label="Точка на верхней дуге?"];
   yes [shape=parallelogram, fillcolor="#e7f3ec", label="Вывод true"];
   no [shape=parallelogram, fillcolor="#e7f3ec", label="Вывод false"];
-  finish [shape=oval, label="Конец"];
-  start -> input -> first;
-  first -> yes [label="да", arrowhead=normal];
-  first -> second [label="нет", arrowhead=normal];
-  second -> yes [label="да", arrowhead=normal];
-  second -> arc [label="нет", arrowhead=normal];
-  arc -> yes [label="да", arrowhead=normal];
-  arc -> no [label="нет", arrowhead=normal];
+  finish [shape=box, style="rounded,filled", label="Конец"];
+  start -> input;
+  input -> left;
+  left -> yes [xlabel="да", arrowhead=normal];
+  left -> right [xlabel="нет", arrowhead=normal];
+  right -> yes [xlabel="да", arrowhead=normal];
+  right -> arc [xlabel="нет", arrowhead=normal];
+  arc -> yes [xlabel="да", arrowhead=normal];
+  arc -> no [xlabel="нет", arrowhead=normal];
   yes -> finish;
   no -> finish;
 }

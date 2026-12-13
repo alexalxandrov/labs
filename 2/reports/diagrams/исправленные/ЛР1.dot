@@ -2,9 +2,9 @@ digraph LR1 {
   graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.45, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 1. Линейный алгоритм", labelloc=t, fontsize=18];
   node [fontname="Arial", fontsize=12, color="#24415c", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.18,0.10"];
   edge [color="#24415c", penwidth=1.2, arrowhead=none];
-  start [shape=oval, label="Начало"];
+  start [shape=box, style="rounded,filled", label="Начало"];
   output [shape=parallelogram, fillcolor="#e7f3ec", label="Вывод приветствия и сведений\nо компиляторе"];
   pause [shape=box, label="Ожидание нажатия клавиши"];
-  finish [shape=oval, label="Конец"];
+  finish [shape=box, style="rounded,filled", label="Конец"];
   start -> output -> pause -> finish;
 }

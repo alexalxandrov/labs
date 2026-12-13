@@ -1,17 +1,18 @@
-digraph LR6G1 {
-  graph [rankdir=TB, splines=ortho, nodesep=0.4, ranksep=0.5, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 6.1. Способ 1 — сложное условие", labelloc=t, fontsize=17];
-  node [fontname="Arial", fontsize=12, color="#24415c", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.18,0.10"];
-  edge [color="#24415c", penwidth=1.2, arrowhead=none];
-  start [shape=oval, label="Начало"];
+digraph LR6M1 {
+  graph [rankdir=TB, splines=ortho, nodesep=0.4, ranksep=0.45, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 6.1. Способ 1 — сложные логические условия", labelloc=t, fontsize=17];
+  node [fontname="Arial", fontsize=11, color="#24415c", penwidth=1.3, style="filled", fillcolor="#eef4f8", margin="0.16,0.08"];
+  edge [color="#24415c", penwidth=1.1, arrowhead=none];
+  start [shape=box, style="rounded,filled", label="Начало"];
   input [shape=parallelogram, fillcolor="#e7f3ec", label="Ввод x и y"];
-  check [shape=diamond, fillcolor="#fff7df", label="Точка попадает в один из трёх элементов?"];
+  check [shape=diamond, fillcolor="#fff7df", label="Квадрат слева ИЛИ квадрат справа
+ИЛИ точка на верхней дуге?"];
   yes [shape=parallelogram, fillcolor="#e7f3ec", label="Вывод true"];
   no [shape=parallelogram, fillcolor="#e7f3ec", label="Вывод false"];
-  finish [shape=oval, label="Конец"];
+  finish [shape=box, style="rounded,filled", label="Конец"];
   start -> input;
   input -> check;
-  check -> yes [label="да", arrowhead=normal];
-  check -> no [label="нет", arrowhead=normal];
+  check -> yes [xlabel="да", arrowhead=normal];
+  check -> no [xlabel="нет", arrowhead=normal];
   yes -> finish;
   no -> finish;
 }

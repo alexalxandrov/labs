@@ -1,0 +1,44 @@
+digraph LR9B {
+  graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.42, pad=0.25, bgcolor="white", fontname="DejaVu Sans", label="Лабораторная работа 9. Поиск седловых точек", labelloc=t, fontsize=18];
+  node [fontname="DejaVu Sans", fontsize=11, color="#24415c", penwidth=1.3, style="filled", fillcolor="#eef4f8", margin="0.16,0.09"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#24415c", penwidth=1.1, arrowhead=none];
+  start [shape=box, style="rounded,filled", label="Начало"];
+  leftInit [shape=box, label="leftMax[0] = K[0]; i = 1"];
+  leftTest [shape=diamond, fillcolor="#fff7df", label="i < N?"];
+  leftCalc [shape=box, label="leftMax[i] = leftMax[i-1]
+Если K[i] больше, заменить
+i = i + 1"];
+  rightInit [shape=box, label="rightMin[N-1] = K[N-1]
+i = N - 2"];
+  rightTest [shape=diamond, fillcolor="#fff7df", label="i >= 0?"];
+  rightCalc [shape=box, label="rightMin[i] = rightMin[i+1]
+Если K[i] меньше, заменить
+i = i - 1"];
+  searchInit [shape=box, label="i = 0; saddleCount = 0"];
+  searchTest [shape=diamond, fillcolor="#fff7df", label="i < N?"];
+  check [shape=diamond, fillcolor="#fff7df", label="K[i] = leftMax[i]
+и K[i] = rightMin[i]?"];
+  found [shape=parallelogram, fillcolor="#e7f3ec", label="Вывести K[i]"];
+  increment [shape=box, label="saddleCount = saddleCount + 1"];
+  next [shape=box, label="i = i + 1"];
+  output [shape=parallelogram, fillcolor="#e7f3ec", label="Передать saddleCount
+для следующего шага"];
+  finish [shape=box, style="rounded,filled", label="Конец"];
+  start -> leftInit;
+  leftInit -> leftTest;
+  leftTest -> leftCalc [xlabel="да", arrowhead=normal];
+  leftCalc -> leftTest [arrowhead=normal];
+  leftTest -> rightInit [xlabel="нет", arrowhead=normal];
+  rightInit -> rightTest;
+  rightTest -> rightCalc [xlabel="да", arrowhead=normal];
+  rightCalc -> rightTest [arrowhead=normal];
+  rightTest -> searchInit [xlabel="нет", arrowhead=normal];
+  searchInit -> searchTest;
+  searchTest -> check [xlabel="да", arrowhead=normal];
+  searchTest -> output [xlabel="нет", arrowhead=normal];
+  check -> found [xlabel="да", arrowhead=normal];
+  check -> next [xlabel="нет", arrowhead=normal];
+  found -> increment -> next;
+  next -> searchTest [arrowhead=normal];
+  output -> finish;
+}

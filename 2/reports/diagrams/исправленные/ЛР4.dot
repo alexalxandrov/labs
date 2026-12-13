@@ -2,13 +2,13 @@ digraph LR4 {
   graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.45, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 4. Вызов функции", labelloc=t, fontsize=18];
   node [fontname="Arial", fontsize=12, color="#24415c", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.18,0.10"];
   edge [color="#24415c", penwidth=1.2, arrowhead=none];
-  start [shape=oval, label="Начало"];
+  start [shape=box, style="rounded,filled", label="Начало"];
   input [shape=parallelogram, fillcolor="#e7f3ec", label="Ввод x и y"];
   call [shape=box, label="Вызов функции func(x, y)"];
   func [shape=box, label="Вычисление c внутри функции"];
   ret [shape=box, label="Возврат c в main"];
   output [shape=parallelogram, fillcolor="#e7f3ec", label="Вывод результата c"];
   pause [shape=box, label="Ожидание нажатия клавиши"];
-  finish [shape=oval, label="Конец"];
+  finish [shape=box, style="rounded,filled", label="Конец"];
   start -> input -> call -> func -> ret -> output -> pause -> finish;
 }

@@ -6,9 +6,8 @@ void FillArray(int k[], int n, int a, int b)
     std::srand(15);
     for (int i = 0; i < n; i++)
     {
-        double value = a + (static_cast<double>(b) - a)
-                           * std::rand() / RAND_MAX;
-        k[i] = static_cast<int>(value);
+        k[i] = a + static_cast<int>(
+            (static_cast<double>(b) - a) * std::rand() / RAND_MAX);
     }
 }
 void AnalyzeArray(const int k[], int n)

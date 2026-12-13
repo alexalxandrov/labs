@@ -1,10 +1,11 @@
 digraph LR4R {
-  graph [rankdir=TB, splines=ortho, nodesep=0.4, ranksep=0.5, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 4. Функция с выходным параметром", labelloc=t, fontsize=17];
-  node [fontname="Arial", fontsize=12, color="#24415c", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.18,0.10"];
+  graph [rankdir=TB, splines=ortho, nodesep=0.4, ranksep=0.45, pad=0.3, bgcolor="white", fontname="DejaVu Sans", label="Лабораторная работа 4. Функция с выходным параметром", labelloc=t, fontsize=18];
+  node [fontname="DejaVu Sans", fontsize=12, color="#24415c", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.18,0.12"];
   edge [color="#24415c", penwidth=1.2, arrowhead=none];
-  start [shape=oval, label="Начало func(x, y, c)"];
+  start [shape=box, style="rounded,filled", label="Начало func(x, y, c)"];
+  input [shape=parallelogram, fillcolor="#e7f3ec", label="Получить x и y через параметры"];
   calc [shape=box, label="Вычислить c по формуле варианта 15"];
-  write [shape=box, label="Записать результат в выходной параметр c"];
-  finish [shape=oval, label="Конец func"];
-  start -> calc -> write -> finish;
+  output [shape=parallelogram, fillcolor="#e7f3ec", label="Записать результат в выходной параметр c"];
+  finish [shape=box, style="rounded,filled", label="Конец func"];
+  start -> input -> calc -> output -> finish;
 }

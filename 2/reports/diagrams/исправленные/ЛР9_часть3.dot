@@ -1,0 +1,33 @@
+digraph LR9C {
+  graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.45, pad=0.25, bgcolor="white", fontname="DejaVu Sans", label="Лабораторная работа 9. Поиск ближайшего элемента", labelloc=t, fontsize=18];
+  node [fontname="DejaVu Sans", fontsize=12, color="#24415c", penwidth=1.3, style="filled", fillcolor="#eef4f8", margin="0.16,0.10"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#24415c", penwidth=1.1, arrowhead=none];
+  start [shape=box, style="rounded,filled", label="Начало"];
+  check [shape=diamond, fillcolor="#fff7df", label="saddleCount = 0?"];
+  count [shape=parallelogram, fillcolor="#e7f3ec", label="Вывести количество
+седловых точек"];
+  init [shape=box, label="best = 0; i = 1
+bestDeviation = leftMax[0] - rightMin[0]"];
+  test [shape=diamond, fillcolor="#fff7df", label="i < N?"];
+  calc [shape=box, label="deviation = leftMax[i] - rightMin[i]"];
+  better [shape=diamond, fillcolor="#fff7df", label="deviation < bestDeviation?"];
+  update [shape=box, label="best = i
+bestDeviation = deviation"];
+  next [shape=box, label="i = i + 1"];
+  output [shape=parallelogram, fillcolor="#e7f3ec", label="Вывести K[best] и bestDeviation"];
+  finish [shape=box, style="rounded,filled", label="Конец"];
+  {rank=same; count; output;}
+  start -> check;
+  check -> init [xlabel="да", arrowhead=normal];
+  check -> count [xlabel="нет", arrowhead=normal];
+  init -> test;
+  test -> calc [xlabel="да", arrowhead=normal];
+  calc -> better;
+  better -> update [xlabel="да", arrowhead=normal];
+  better -> next [xlabel="нет", arrowhead=normal];
+  update -> next;
+  next -> test [arrowhead=normal];
+  test -> output [xlabel="нет", arrowhead=normal];
+  count -> finish;
+  output -> finish;
+}

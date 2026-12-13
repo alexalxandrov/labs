@@ -1,14 +1,19 @@
 digraph LR5H {
-  graph [rankdir=TB, splines=ortho, nodesep=0.45, ranksep=0.55, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 5. Иерархия функций", labelloc=t, fontsize=18];
-  node [fontname="Arial", fontsize=12, color="#24415c", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.18,0.10"];
+  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.6, pad=0.3, bgcolor="white", fontname="DejaVu Sans", label="Лабораторная работа 5. Иерархия функций", labelloc=t, fontsize=18];
+  node [fontname="DejaVu Sans", fontsize=12, color="#24415c", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.18,0.12"];
   edge [color="#24415c", penwidth=1.2, arrowhead=none];
   main [shape=box, label="main()"];
-  get [shape=box, label="GetLengths()\nВвод L1, L2, L3"];
-  comp [shape=box, label="CompAreas()\nВычисление трёх площадей"];
-  put [shape=box, label="PutAreas()\nВывод S1, S2, S3"];
-  circle [shape=box, label="CircleArea(L)\nВычисление площади одного круга"];
+  get [shape=box, fillcolor="#e7f3ec", label="GetLengths()
+Ввод L1, L2, L3"];
+  comp [shape=box, fillcolor="#e7f3ec", label="CompAreas()
+Вычисление площадей"];
+  put [shape=box, fillcolor="#e7f3ec", label="PutAreas()
+Вывод S1, S2, S3"];
+  circle [shape=box, label="CircleArea(L)
+Площадь одного круга"];
   main -> get;
   main -> comp;
   main -> put;
   comp -> circle;
+  {rank=same; get; comp; put;}
 }
