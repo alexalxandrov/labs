@@ -1,0 +1,20 @@
+digraph G {
+    graph [rankdir=TB, splines=ortho, nodesep=0.30, ranksep=0.40, pad=0.18, bgcolor="white", dpi=160];
+    node [fontname="DejaVu Sans", fontsize=10, color="#18324b", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.16,0.10"];
+    edge [fontname="DejaVu Sans", fontsize=9, color="#18324b", penwidth=1.2, arrowsize=0.7];
+    start [label="Начало",shape=oval,fillcolor="#eaf2f8"];
+    input [label="Ввод N, a, b",shape=parallelogram,fillcolor="#eaf6ee"];
+    norm [label="Проверка N; при a > b поменять границы",shape=box];
+    fill [label="Сформировать массив K[N]",shape=box];
+    calc [label="Построить leftMax и rightMin",shape=box];
+    scan [label="Проверить условия седловой точки для каждого i",shape=box];
+    found [label="Седловые точки найдены?",shape=diamond,fillcolor="#fff7df"];
+    yes [label="Вывести все седловые точки",shape=box];
+    no [label="Найти элемент с минимальным отклонением",shape=box];
+    output [label="Завершить вывод результата",shape=parallelogram,fillcolor="#eaf6ee"];
+    end [label="Конец",shape=oval,fillcolor="#eaf2f8"];
+    start -> input [arrowhead=none]; input -> norm [arrowhead=none]; norm -> fill [arrowhead=none];
+    fill -> calc [arrowhead=none]; calc -> scan [arrowhead=none]; scan -> found [arrowhead=none];
+    found -> yes [label="да"]; found -> no [label="нет"];
+    yes -> output [arrowhead=none]; no -> output [arrowhead=none]; output -> end [arrowhead=none];
+}

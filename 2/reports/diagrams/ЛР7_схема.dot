@@ -1,0 +1,24 @@
+digraph G {
+    graph [rankdir=TB, splines=ortho, nodesep=0.30, ranksep=0.40, pad=0.18, bgcolor="white", dpi=160];
+    node [fontname="DejaVu Sans", fontsize=10, color="#18324b", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.16,0.10"];
+    edge [fontname="DejaVu Sans", fontsize=9, color="#18324b", penwidth=1.2, arrowsize=0.7];
+    start [label="Начало",shape=oval,fillcolor="#eaf2f8"];
+    init [label="Инициализация границ, шагов, суммы и счётчика",shape=box];
+    outer [label="x ≤ b?",shape=diamond,fillcolor="#fff7df"];
+    innerinit [label="y = c",shape=box];
+    inner [label="y ≤ d?",shape=diamond,fillcolor="#fff7df"];
+    calc [label="Вычислить z = f(x,y)",shape=box];
+    cond [label="|z| > 0.1?",shape=diamond,fillcolor="#fff7df"];
+    add [label="sum += z; count++",shape=box];
+    nexty [label="y += hᵧ",shape=box];
+    nextx [label="x += hₓ",shape=box];
+    output [label="Вывод суммы и количества",shape=parallelogram,fillcolor="#eaf6ee"];
+    end [label="Конец",shape=oval,fillcolor="#eaf2f8"];
+    start -> init [arrowhead=none]; init -> outer [arrowhead=none];
+    outer -> innerinit [label="да"]; outer -> output [label="нет"];
+    innerinit -> inner [arrowhead=none]; inner -> calc [label="да"]; inner -> nextx [label="нет"];
+    calc -> cond [arrowhead=none]; cond -> add [label="да"]; cond -> nexty [label="нет"];
+    add -> nexty [arrowhead=none]; nexty -> inner;
+    nextx -> outer;
+    output -> end [arrowhead=none];
+}

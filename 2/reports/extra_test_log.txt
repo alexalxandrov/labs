@@ -1,0 +1,11 @@
+Lab4 pr1, y=-1: rejected
+Lab4 pr2, y=-1: rejected
+Lab4 pr3, y=-1: rejected
+Lab4 pr4, y=-1: rejected
+Lab4 pr5, y=-1: rejected
+Lab3 y=-0.5: rejected
+Lab7 interval [-1,1] (contains zero) followed by [0.1,1.5]: rejected first interval and accepted second
+Lab5 negative circumference followed by valid lengths: rejected then accepted
+Lab1 GCC / CMake: clean build passed; launch passed; printed full student name and group БКС-2604
+Lab1 Clang / CMake: configure and build passed
+Lab1 output check: Матвеев Олег Игоревич, БКС-2604, variant 15
