@@ -14,32 +14,19 @@ double minMy(double x, double y)
     return y;
 }
 
-double Razv(double x, double a, double b, int& branch)
+double Razv(double x, double a, double y, int& branch)
 {
-    if (x < 2)
+    if (x > 0)
     {
         branch = 1;
-        return a * std::sin(x) + b * std::cos(x);
+        return (1 + x * a) * maxMy(x, y);
     }
-    else if (x > 3)
+    else if (x * y < 2)
     {
         branch = 2;
-        double value = x * x * x;
-        if (std::exp(x) > value)
-            value = std::exp(x);
-        if (1000.0 > value)
-            value = 1000.0;
-        return value;
-    }
-    else
-    {
-        branch = 3;
-        double first = std::sin(x) / x;
-        double second = std::pow(a, x);
-        if (x * x * x > second)
-            second = x * x * x;
-        double third = x * std::log(x) * std::log(x);
-
+        double first = x * x;
+        double second = std::sin(y);
+        double third = std::cos(a * y);
         double value = first;
         if (second < value)
             value = second;
@@ -47,42 +34,46 @@ double Razv(double x, double a, double b, int& branch)
             value = third;
         return value;
     }
+    else
+    {
+        branch = 3;
+        return x + a * a / y;
+    }
 }
 
-double Razm(double x, double a, double b, int& branch)
+double Razm(double x, double a, double y, int& branch)
 {
-    if (x < 2)
+    if (x > 0)
     {
         branch = 1;
-        return a * std::sin(x) + b * std::cos(x);
+        return (1 + x * a) * maxMy(x, y);
     }
-    else if (x > 3)
+    else if (x * y < 2)
     {
         branch = 2;
-        return maxMy(x * x * x, maxMy(std::exp(x), 1000.0));
+        return minMy(x * x,
+                     minMy(std::sin(y), std::cos(a * y)));
     }
     else
     {
         branch = 3;
-        return minMy(std::sin(x) / x,
-                     minMy(maxMy(std::pow(a, x), x * x * x),
-                           x * std::log(x) * std::log(x)));
+        return x + a * a / y;
     }
 }
 
-void Execute(double x, double a, double b, int method,
+void Execute(double x, double a, double y, int method,
              double& result, int& branch)
 {
     switch (method)
     {
     case 1:
-        result = Razv(x, a, b, branch);
+        result = Razv(x, a, y, branch);
         break;
     case 2:
-        result = Razm(x, a, b, branch);
+        result = Razm(x, a, y, branch);
         break;
     default:
-        result = Razv(x, a, b, branch);
+        result = Razv(x, a, y, branch);
         break;
     }
 }
