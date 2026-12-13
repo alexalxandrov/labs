@@ -27,18 +27,18 @@ double Razv(double x, double a, double b, int& branch)
         double value = x * x * x;
         if (std::exp(x) > value)
             value = std::exp(x);
-        if (1000 > value)
-            value = 1000;
+        if (1000.0 > value)
+            value = 1000.0;
         return value;
     }
     else
     {
         branch = 3;
         double first = std::sin(x) / x;
-        double second = a * a * a;
-        if (x * x > second)
-            second = x * x;
-        double third = x * std::log(x);
+        double second = std::pow(a, x);
+        if (x * x * x > second)
+            second = x * x * x;
+        double third = x * std::log(x) * std::log(x);
 
         double value = first;
         if (second < value)
@@ -65,7 +65,8 @@ double Razm(double x, double a, double b, int& branch)
     {
         branch = 3;
         return minMy(std::sin(x) / x,
-                     minMy(maxMy(a * a * a, x * x), x * std::log(x)));
+                     minMy(maxMy(std::pow(a, x), x * x * x),
+                           x * std::log(x) * std::log(x)));
     }
 }
 
