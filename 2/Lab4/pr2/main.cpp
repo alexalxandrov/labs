@@ -9,7 +9,7 @@
 #include <iostream>
 #include <cmath>
 #include <iomanip>
-double func(double, double);
+double func(double x, double y);
 int main()
 {
 #ifdef win32
@@ -17,15 +17,11 @@ int main()
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 #endif
-    double x, y;
-    std::cout << "Введите x и y (y >= 0): ";
-    if (std::cin >> x >> y && std::isfinite(x) && std::isfinite(y) && y >= 0) {
-        const double c = func(x, y);
-        if (std::isfinite(c)) std::cout << std::fixed << std::setprecision(6) << "c = " << c << std::endl;
-        else std::cout << "Результат не является конечным числом." << std::endl;
-    } else {
-        std::cout << "Ошибка ввода: требуется конечное x и y >= 0." << std::endl;
-    }
+    double x, y, c;
+    std::cout << "Введите x и y: ";
+    std::cin >> x >> y;
+    c = func(x, y);
+    std::cout << std::fixed << std::setprecision(6) << "c = " << c << std::endl;
 #ifdef win32
     system("pause");
 #else
@@ -38,5 +34,6 @@ int main()
 double func(double x, double y)
 {
     const double pi = std::acos(-1.0);
-    return 1.0 / (2.0 * pi) - x * std::sqrt(2500.0 * y) * std::fabs(std::cos(x * x * x));
+    return 1.0 / (2.0 * pi) - x * std::sqrt(2500.0 * y)
+           * std::fabs(std::cos(x * x * x));
 }

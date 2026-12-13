@@ -18,14 +18,10 @@ int main()
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 #endif
-    std::cout << "Введите x и y (y >= 0): ";
-    if (std::cin >> x >> y && std::isfinite(x) && std::isfinite(y) && y >= 0) {
-        func();
-        if (std::isfinite(c)) std::cout << std::fixed << std::setprecision(6) << "c = " << c << std::endl;
-        else std::cout << "Результат не является конечным числом." << std::endl;
-    } else {
-        std::cout << "Ошибка ввода: требуется конечное x и y >= 0." << std::endl;
-    }
+    std::cout << "Введите x и y: ";
+    std::cin >> x >> y;
+    func();
+    std::cout << std::fixed << std::setprecision(6) << "c = " << c << std::endl;
 #ifdef win32
     system("pause");
 #else
@@ -38,5 +34,6 @@ int main()
 void func()
 {
     const double pi = std::acos(-1.0);
-    c = 1.0 / (2.0 * pi) - x * std::sqrt(2500.0 * y) * std::fabs(std::cos(x * x * x));
+    c = 1.0 / (2.0 * pi) - x * std::sqrt(2500.0 * y)
+        * std::fabs(std::cos(x * x * x));
 }

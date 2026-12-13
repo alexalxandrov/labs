@@ -7,7 +7,7 @@
 #include <clocale>
 #include <cstdlib>
 #include <iostream>
-bool GetXY(double&, double&);
+void GetXY(double&, double&);
 bool Resh1(double, double);
 bool Resh2(double, double);
 bool Resh3(double, double);

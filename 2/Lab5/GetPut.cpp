@@ -1,18 +1,9 @@
-#include <iomanip>
-#include <cmath>
-#include <limits>
 #include <iostream>
+#include <iomanip>
 void GetLengths(double& l1, double& l2, double& l3)
 {
-    bool valid = false;
-    do {
-        std::cout << "Введите три положительные длины окружностей: ";
-        if (std::cin >> l1 >> l2 >> l3) valid = std::isfinite(l1) && std::isfinite(l2) && std::isfinite(l3) && l1 > 0 && l2 > 0 && l3 > 0;
-        else {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        }
-    } while (!valid);
+    std::cout << "Введите три положительные длины окружностей: ";
+    std::cin >> l1 >> l2 >> l3;
 }
 void PutAreas(double s1, double s2, double s3)
 {
