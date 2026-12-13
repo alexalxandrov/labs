@@ -8,6 +8,8 @@
 #include <cstdlib>
 #include <iostream>
 void GetData(double&, double&, double&, int&);
+double Razv(double, double, double, int&);
+double Razm(double, double, double, int&);
 void PutResult(double, int, int);
 void Execute(double, double, double, int, double&, int&);
 int main()
