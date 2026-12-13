@@ -45,6 +45,7 @@ double Razm(double x, double a, double b, int& branch)
     branch = 3;
     return minMy(std::sin(x) / x, minMy(maxMy(std::pow(a, x), x * x * x), x * std::log(x) * std::log(x)));
 }
+
 void Execute(double x, double a, double b, int method, double& result, int& branch)
 {
     if (method == 1) result = Razv(x, a, b, branch);
