@@ -6,8 +6,9 @@ void FillArray(int k[], int n, int a, int b)
     std::srand(15);
     for (int i = 0; i < n; i++)
     {
-        k[i] = a + static_cast<int>(
-            (static_cast<double>(b) - a) * std::rand() / RAND_MAX);
+        double value = a + (static_cast<double>(b) - a)
+                           * std::rand() / RAND_MAX;
+        k[i] = static_cast<int>(value);
     }
 }
 void AnalyzeArray(const int k[], int n)
@@ -42,11 +43,13 @@ void AnalyzeArray(const int k[], int n)
     {
         int best = 0;
         long long bestDeviation =
-            static_cast<long long>(leftMax[0]) - rightMin[0];
+            std::abs(static_cast<long long>(k[0]) - leftMax[0]) +
+            std::abs(static_cast<long long>(k[0]) - rightMin[0]);
         for (int i = 1; i < n; i++)
         {
             long long deviation =
-                static_cast<long long>(leftMax[i]) - rightMin[i];
+                std::abs(static_cast<long long>(k[i]) - leftMax[i]) +
+                std::abs(static_cast<long long>(k[i]) - rightMin[i]);
             if (deviation < bestDeviation)
             {
                 bestDeviation = deviation;

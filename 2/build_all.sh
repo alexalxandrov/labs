@@ -2,8 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p build
-cmake -S Lab1 -B build/lab1
-cmake --build build/lab1
+cmake -S Lab1 -B build/lab1-cmake
+cmake --build build/lab1-cmake
 g++ -std=c++11 -Wall -Wextra -pedantic Lab3/main.cpp -o build/lab3
 for n in 1 2 3 4; do
     g++ -std=c++11 -Wall -Wextra -pedantic "Lab4/pr$n/main.cpp" -o "build/lab4-pr$n"
@@ -16,4 +16,4 @@ g++ -std=c++11 -Wall -Wextra -pedantic Lab7/Part1/main.cpp Lab7/Part1/Calc.cpp L
 g++ -std=c++11 -Wall -Wextra -pedantic Lab7/Part2/main.cpp Lab7/Part2/Calc.cpp Lab7/Part2/InputOutput.cpp -o build/lab7-part2
 g++ -std=c++11 -Wall -Wextra -pedantic Lab8/main.cpp Lab8/Calc.cpp Lab8/InputOutput.cpp -o build/lab8
 g++ -std=c++11 -Wall -Wextra -pedantic Lab9/main.cpp Lab9/ArrayFunctions.cpp Lab9/InputOutput.cpp -o build/lab9
-printf '\nAll variant 15 projects built successfully.\n'
+printf '\nAll variant 15 console projects built successfully.\n'
