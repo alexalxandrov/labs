@@ -1,12 +1,23 @@
 #include <iostream>
+
 void GetGrid(double& a, double& b, double& h1,
              double& c, double& d, double& h2)
 {
-    a = -2.0; b = 5.0; h1 = 0.7;
-    c = 0.0; d = 3.0; h2 = 0.3;
-    std::cout << "Вариант 15: x[-2; 5], шаг 0.7; y[0; 3], шаг 0.3"
-              << std::endl;
+    std::cout << "Введите начало отрезка x: ";
+    std::cin >> a;
+    std::cout << "Введите конец отрезка x: ";
+    std::cin >> b;
+    std::cout << "Введите шаг x: ";
+    std::cin >> h1;
+
+    std::cout << "Введите начало отрезка y: ";
+    std::cin >> c;
+    std::cout << "Введите конец отрезка y: ";
+    std::cin >> d;
+    std::cout << "Введите шаг y: ";
+    std::cin >> h2;
 }
+
 void PutResult(double sum, int count)
 {
     std::cout << "Сумма значений z > 0.1: " << sum << std::endl;
