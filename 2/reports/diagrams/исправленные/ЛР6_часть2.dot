@@ -1,0 +1,31 @@
+digraph LR6B {
+  graph [rankdir=TB, splines=ortho, nodesep=0.4, ranksep=0.45, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 6.2. Кусочная функция", labelloc=t, fontsize=18];
+  node [fontname="Arial", fontsize=11, color="#24415c", penwidth=1.3, style="filled", fillcolor="#eef4f8", margin="0.16,0.08"];
+  edge [color="#24415c", penwidth=1.1];
+  start [shape=oval, label="Начало"];
+  input [shape=parallelogram, fillcolor="#e7f3ec", label="Ввод x, a, b и номера способа"];
+  method [shape=diamond, fillcolor="#fff7df", label="Номер способа = 1?"];
+  way1 [shape=box, label="Выбрать способ 1:\nсравнения через if"];
+  way2 [shape=box, label="Выбрать способ 2:\nфункции maxMy и minMy"];
+  branch1 [shape=diamond, fillcolor="#fff7df", label="x < 2?"];
+  result1 [shape=box, label="s = a * sin(x) + b * cos(x);\nномер ветви = 1"];
+  branch2 [shape=diamond, fillcolor="#fff7df", label="x > 3?"];
+  result2 [shape=box, label="s = max(x^3, exp(x), 1000);\nномер ветви = 2"];
+  result3 [shape=box, label="s = min(sin(x)/x, max(a^x, x^3),\nx * ln(x) * ln(x)); номер ветви = 3"];
+  output [shape=parallelogram, fillcolor="#e7f3ec", label="Вывод s и номера ветви"];
+  finish [shape=oval, label="Конец"];
+  start -> input [arrowhead=none];
+  input -> method [arrowhead=none];
+  method -> way1 [label="да", arrowhead=normal];
+  method -> way2 [label="нет", arrowhead=normal];
+  way1 -> branch1 [arrowhead=none];
+  way2 -> branch1 [arrowhead=none];
+  branch1 -> result1 [label="да", arrowhead=normal];
+  branch1 -> branch2 [label="нет", arrowhead=normal];
+  branch2 -> result2 [label="да", arrowhead=normal];
+  branch2 -> result3 [label="нет", arrowhead=normal];
+  result1 -> output [arrowhead=none];
+  result2 -> output [arrowhead=none];
+  result3 -> output [arrowhead=none];
+  output -> finish [arrowhead=none];
+}

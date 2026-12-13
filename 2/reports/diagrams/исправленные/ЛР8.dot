@@ -1,0 +1,23 @@
+digraph LR8 {
+  graph [rankdir=TB, splines=ortho, nodesep=0.4, ranksep=0.45, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 8. Итеративный поиск степени пятёрки", labelloc=t, fontsize=18];
+  node [fontname="Arial", fontsize=12, color="#24415c", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.18,0.10"];
+  edge [color="#24415c", penwidth=1.2];
+  start [shape=oval, label="Начало"];
+  input [shape=parallelogram, fillcolor="#e7f3ec", label="Ввод n > 1"];
+  init [shape=box, label="i = 0; power = 1"];
+  first [shape=parallelogram, fillcolor="#e7f3ec", label="Вывод итерации 0: 5^0 = 1"];
+  test [shape=diamond, fillcolor="#fff7df", label="power * 5 < n\nи i < 100?"];
+  step [shape=box, label="power = power * 5; i = i + 1"];
+  output [shape=parallelogram, fillcolor="#e7f3ec", label="Вывод номера итерации\nи значения power"];
+  result [shape=parallelogram, fillcolor="#e7f3ec", label="Вывод наибольшего i"];
+  finish [shape=oval, label="Конец"];
+  start -> input [arrowhead=none];
+  input -> init [arrowhead=none];
+  init -> first [arrowhead=none];
+  first -> test [arrowhead=none];
+  test -> step [label="да", arrowhead=normal];
+  test -> result [label="нет", arrowhead=normal];
+  step -> output [arrowhead=none];
+  output -> test [label="повтор", arrowhead=normal];
+  result -> finish [arrowhead=none];
+}

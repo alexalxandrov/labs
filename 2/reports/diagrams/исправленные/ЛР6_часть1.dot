@@ -1,0 +1,19 @@
+digraph LR6A {
+  graph [rankdir=TB, splines=ortho, nodesep=0.45, ranksep=0.5, pad=0.25, bgcolor="white", fontname="Arial", label="Лабораторная работа 6.1. Проверка точки в фигуре", labelloc=t, fontsize=18];
+  node [fontname="Arial", fontsize=12, color="#24415c", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.18,0.10"];
+  edge [color="#24415c", penwidth=1.2];
+  start [shape=oval, label="Начало"];
+  input [shape=parallelogram, fillcolor="#e7f3ec", label="Ввод координат x и y"];
+  check [shape=diamond, fillcolor="#fff7df", label="Точка находится\nв одном из трёх\nэлементов очков?"];
+  yes [shape=box, label="result = true"];
+  no [shape=box, label="result = false"];
+  output [shape=parallelogram, fillcolor="#e7f3ec", label="Вывод result"];
+  finish [shape=oval, label="Конец"];
+  start -> input [arrowhead=none];
+  input -> check [arrowhead=none];
+  check -> yes [label="да", arrowhead=normal];
+  check -> no [label="нет", arrowhead=normal];
+  yes -> output [arrowhead=none];
+  no -> output [arrowhead=none];
+  output -> finish [arrowhead=none];
+}
