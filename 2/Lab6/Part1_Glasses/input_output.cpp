@@ -1,11 +1,12 @@
 #include <iostream>
+#include <cmath>
 #include <limits>
 void GetXY(double& x, double& y)
 {
     bool valid = false;
     do {
         std::cout << "Введите x и y: ";
-        if (std::cin >> x >> y) valid = true;
+        if (std::cin >> x >> y) valid = std::isfinite(x) && std::isfinite(y);
         else {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
