@@ -11,8 +11,15 @@ void InputParameters(int& n, int& a, int& b)
             n = 0;
         }
     } while (n < 1 || n > N_MAX);
-    std::cout << "Введите a и b: ";
-    std::cin >> a >> b;
+    bool valid = false;
+    do {
+        std::cout << "Введите a и b: ";
+        if (std::cin >> a >> b) valid = true;
+        else {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        }
+    } while (!valid);
     if (a > b) {
         int t = a;
         a = b;
