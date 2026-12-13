@@ -7,3 +7,4 @@ add_executable(HelloConsole main.cpp)
 if(WIN32)
     target_compile_definitions(HelloConsole PRIVATE win32)
 endif()
+
