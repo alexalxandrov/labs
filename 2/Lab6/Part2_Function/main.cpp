@@ -1,40 +1,30 @@
-#include <cmath>
+#ifdef win32
+#include <windows.h>
+#endif
+#include <clocale>
+#include <cstdlib>
 #include <iostream>
-#include <cmath>
-#include <iostream>
-bool GetData(double&, double&, double&, int&);
-double Razv(double, double, double, int&);
-double Razm(double, double, double, int&);
+void GetData(double&, double&, double&, int&);
 void PutResult(double, int, int);
-
+void Execute(double, double, double, int, double&, int&);
 int main()
 {
-    double x, a, b, s;
-    int choice, branch;
-
-    if (!GetData(x, a, b, choice)) {
-        std::cerr << "Не удалось прочитать исходные данные." << std::endl;
-        return 1;
-    }
-
-    switch (choice) {
-    case 1:
-        s = Razv(x, a, b, branch);
-        break;
-    case 2:
-        s = Razm(x, a, b, branch);
-        break;
-    default:
-        std::cerr << "Неверный способ решения." << std::endl;
-        return 1;
-    }
-
-    if (!std::isfinite(s)) {
-        std::cerr << "Ошибка: результат вычисления не является конечным числом."
-                  << std::endl;
-        return 1;
-    }
-
-    PutResult(s, branch, choice);
+#ifdef win32
+    setlocale(LC_ALL, "Russian");
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
+    double x, a, b, result;
+    int method, branch;
+    GetData(x, a, b, method);
+    Execute(x, a, b, method, result, branch);
+    PutResult(result, branch, method);
+#ifdef win32
+    system("pause");
+#else
+    std::cout << "нажмите любую клавишу для завершения программы";
+    char ch;
+    std::cin >> ch;
+#endif
     return 0;
 }

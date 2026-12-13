@@ -1,73 +1,28 @@
-#include <iomanip>
 #include <iostream>
 #include <limits>
-constexpr int N_MAX = 100;
-
-bool inputParameters(int& N, int& a, int& b)
+const int N_MAX = 100;
+void InputParameters(int& n, int& a, int& b)
 {
-    bool correctN = false;
     do {
-        std::cout << "Введите N от 1 до " << N_MAX << ": ";
-        if (std::cin >> N) {
-            if (N >= 1 && N <= N_MAX) {
-                correctN = true;
-            } else {
-                std::cout << "N должно находиться в диапазоне от 1 до "
-                          << N_MAX << "." << std::endl;
-            }
-        } else {
-            if (std::cin.eof()) {
-                return false;
-            }
+        std::cout << "Введите N от 1 до 100: ";
+        if (!(std::cin >> n)) {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "Ошибка ввода N." << std::endl;
+            n = 0;
         }
-    } while (!correctN);
-
-    while (true) {
-        std::cout << "Введите a: ";
-        if (std::cin >> a) {
-            break;
-        }
-        if (std::cin.eof()) return false;
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Введите целое число." << std::endl;
-    }
-
-    while (true) {
-        std::cout << "Введите b: ";
-        if (std::cin >> b) {
-            break;
-        }
-        if (std::cin.eof()) return false;
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Введите целое число." << std::endl;
-    }
-
+    } while (n < 1 || n > N_MAX);
+    std::cout << "Введите a и b: ";
+    std::cin >> a >> b;
     if (a > b) {
-        const int temp = a;
+        int t = a;
         a = b;
-        b = temp;
+        b = t;
         std::cout << "Границы поменяны местами." << std::endl;
     }
-
-    return true;
 }
-
-void printArray(const int K[], int N)
+void PrintArray(const int k[], int n)
 {
-    if (K == nullptr || N < 1 || N > N_MAX) {
-        std::cerr << "Невозможно вывести массив: неверный размер." << std::endl;
-        return;
-    }
-
-    std::cout << "Исходный массив:" << std::endl;
-    for (int i = 0; i < N; i++) {
-        std::cout << "K[" << std::setw(2) << i << "] = " << std::setw(6) << K[i] << "  ";
-        if ((i + 1) % 5 == 0) std::cout << std::endl;
-    }
-    if (N % 5 != 0) std::cout << std::endl;
+    std::cout << "Массив K:" << std::endl;
+    for (int i = 0; i < n; i++) std::cout << "K[" << i << "]=" << k[i] << ((i + 1) % 5 == 0 ? "\n" : "  ");
+    std::cout << std::endl;
 }
