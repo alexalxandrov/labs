@@ -1,35 +1,42 @@
+#if defined(_WIN32) && !defined(win32)
+#define win32
+#endif
+#ifdef win32
+#include <windows.h>
+#endif
+#include <clocale>
+#include <cstdlib>
+#include <iostream>
 #include <cmath>
 #include <iomanip>
-#include <iostream>
-
-void func4();
 double x, y, c;
-
+void func();
 int main()
 {
-    std::cout << "Введите x: ";
-    if (!(std::cin >> x) || !std::isfinite(x)) {
-        std::cerr << "Ошибка: x должно быть конечным числом." << std::endl;
-        return 1;
+#ifdef win32
+    setlocale(LC_ALL, "Russian");
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
+    std::cout << "Введите x и y (y >= 0): ";
+    if (std::cin >> x >> y && std::isfinite(x) && std::isfinite(y) && y >= 0) {
+        func();
+        if (std::isfinite(c)) std::cout << std::fixed << std::setprecision(6) << "c = " << c << std::endl;
+        else std::cout << "Результат не является конечным числом." << std::endl;
+    } else {
+        std::cout << "Ошибка ввода: требуется конечное x и y >= 0." << std::endl;
     }
-    std::cout << "Введите y: ";
-    if (!(std::cin >> y) || !std::isfinite(y)) {
-        std::cerr << "Ошибка: y должно быть конечным числом." << std::endl;
-        return 1;
-    }
-
-    func4();
-    if (!std::isfinite(c)) {
-        std::cerr << "Ошибка: результат вычисления не является конечным числом." << std::endl;
-        return 1;
-    }
-
-    std::cout << std::fixed << std::setprecision(6) << "c = " << c << std::endl;
+#ifdef win32
+    system("pause");
+#else
+    std::cout << "нажмите любую клавишу для завершения программы";
+    char a;
+    std::cin >> a;
+#endif
     return 0;
 }
-
-void func4()
+void func()
 {
     const double pi = std::acos(-1.0);
-    c = 1.0 / (2.0 * pi) - x * 2500.0 * y * std::fabs(std::cos(x * x * x));
+    c = 1.0 / (2.0 * pi) - x * std::sqrt(2500.0 * y) * std::fabs(std::cos(x * x * x));
 }

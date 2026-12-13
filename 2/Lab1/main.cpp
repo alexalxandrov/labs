@@ -1,19 +1,41 @@
-// =======================================================
-// Лабораторная работа №1
-// GUI-приложение "Hello, Qt"
-// =======================================================
-#include <QApplication>
-#include <QLabel>
-#include <QString>
-
-int main(int argc, char* argv[])
+#if defined(_WIN32) && !defined(win32)
+#define win32
+#endif
+#ifdef win32
+#include <windows.h>
+#endif
+#include <clocale>
+#include <cstdlib>
+#include <iostream>
+int main()
 {
-    QApplication app(argc, argv);
-    QLabel label;
-    label.setText(QString::fromUtf8("Матвеев О.И., группа БКС2604\nВариант 15\nHello, Qt!"));
-    label.setAlignment(Qt::AlignCenter);
-    label.resize(400, 250);
-    label.setStyleSheet("font-size: 16px; font-weight: bold;");
-    label.show();
-    return app.exec();
+#ifdef win32
+    setlocale(LC_ALL, "Russian");
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
+    std::cout << "Hello, экосистема C++!" << std::endl;
+#ifdef _MSC_VER
+    std::cout << "Компилятор: MSVC " << _MSC_VER << std::endl;
+#elif defined(__clang__)
+    std::cout << "Компилятор: Clang " << __clang_version__ << std::endl;
+#elif defined(__GNUC__)
+    std::cout << "Компилятор: GCC " << __VERSION__ << std::endl;
+#else
+    std::cout << "Компилятор: неизвестный" << std::endl;
+#endif
+#ifdef _MSVC_LANG
+    std::cout << "Стандарт C++: " << _MSVC_LANG << std::endl;
+#else
+    std::cout << "Стандарт C++: " << __cplusplus << std::endl;
+#endif
+    std::cout << "Студент: Матвеев Олег Игоревич, группа БКС-2604, вариант 15" << std::endl;
+#ifdef win32
+    system("pause");
+#else
+    std::cout << "нажмите любую клавишу для завершения программы";
+    char a;
+    std::cin >> a;
+#endif
+    return 0;
 }

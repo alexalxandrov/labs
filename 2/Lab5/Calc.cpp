@@ -1,19 +1,13 @@
 #include <cmath>
-#include <cmath>
-
-double CircleArea(double);
-void CompAreas(double, double, double, double&, double&, double&);
-
-double CircleArea(double L)
+double CircleArea(double length)
 {
     const double pi = std::acos(-1.0);
-    const double radius = L / (2.0 * pi);
+    const double radius = length / (2.0 * pi);
     return pi * radius * radius;
 }
-
-void CompAreas(double L1, double L2, double L3, double& S1, double& S2, double& S3)
+void CompAreas(double l1, double l2, double l3, double& s1, double& s2, double& s3)
 {
-    S1 = CircleArea(L1);
-    S2 = CircleArea(L2);
-    S3 = CircleArea(L3);
+    s1 = CircleArea(l1);
+    s2 = CircleArea(l2);
+    s3 = CircleArea(l3);
 }

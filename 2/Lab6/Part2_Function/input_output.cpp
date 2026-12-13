@@ -1,50 +1,32 @@
-#include <cmath>
-#include <iomanip>
 #include <iostream>
-#include <limits>
 #include <cmath>
-#include <iomanip>
-#include <iostream>
 #include <limits>
-
-bool GetData(double& x, double& a, double& b, int& choice)
+void GetData(double& x, double& a, double& b, int& method)
 {
-    while (true) {
-        std::cout << "Введите x, a и b: ";
+    bool valid = false;
+    do {
+        std::cout << "Введите x, a (>0), b: ";
         if (std::cin >> x >> a >> b) {
-            if (std::isfinite(x) && std::isfinite(a) && std::isfinite(b) && a > 0.0) {
-                break;
-            }
-            std::cout << "Все значения должны быть конечными, a должно быть больше нуля."
-                      << std::endl;
+            valid = std::isfinite(x) && std::isfinite(a) && std::isfinite(b) && a > 0;
         } else {
-            if (std::cin.eof()) {
-                return false;
-            }
-            std::cout << "Ошибка ввода. Повторите попытку." << std::endl;
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         }
-
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-    }
-
-    std::cout << "Способ решения (1 или 2): ";
-    while (!(std::cin >> choice) || (choice != 1 && choice != 2)) {
-        if (std::cin.eof()) {
-            return false;
+    } while (!valid);
+    valid = false;
+    do {
+        std::cout << "Способ вычисления (1 или 2): ";
+        if (std::cin >> method) {
+            valid = method == 1 || method == 2;
+        } else {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         }
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Введите 1 или 2: ";
-    }
-
-    return true;
+    } while (!valid);
 }
-
-void PutResult(double s, int branch, int choice)
+void PutResult(double result, int branch, int method)
 {
-    std::cout << std::fixed << std::setprecision(8);
-    std::cout << "Способ решения: " << choice << std::endl;
-    std::cout << "Номер ветви: " << branch << std::endl;
-    std::cout << "s = " << s << std::endl;
+    std::cout << "Способ: " << method << std::endl;
+    std::cout << "Ветвь: " << branch << std::endl;
+    std::cout << "s = " << result << std::endl;
 }

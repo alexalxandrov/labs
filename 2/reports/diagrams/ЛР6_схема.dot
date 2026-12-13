@@ -1,0 +1,18 @@
+digraph G {
+    graph [rankdir=TB, splines=ortho, nodesep=0.30, ranksep=0.40, pad=0.18, bgcolor="white", dpi=160];
+    node [fontname="DejaVu Sans", fontsize=10, color="#18324b", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.16,0.10"];
+    edge [fontname="DejaVu Sans", fontsize=9, color="#18324b", penwidth=1.2, arrowsize=0.7];
+    start [label="Начало",shape=oval,fillcolor="#eaf2f8"];
+    input [label="Ввод x, a, b",shape=parallelogram,fillcolor="#eaf6ee"];
+    d1 [label="x < 2?",shape=diamond,fillcolor="#fff7df"];
+    f1 [label="s = a·sin(x) + b·cos(x)",shape=box];
+    d2 [label="x > 3?",shape=diamond,fillcolor="#fff7df"];
+    f2 [label="s = max(x³, eˣ, 1000)",shape=box];
+    f3 [label="s = min(sin(x)/x, max(aˣ,x³), x·ln²(x))",shape=box];
+    output [label="Вывод s",shape=parallelogram,fillcolor="#eaf6ee"];
+    end [label="Конец",shape=oval,fillcolor="#eaf2f8"];
+    start -> input [arrowhead=none]; input -> d1 [arrowhead=none];
+    d1 -> f1 [label="да"]; d1 -> d2 [label="нет"];
+    d2 -> f2 [label="да"]; d2 -> f3 [label="нет"];
+    f1 -> output [arrowhead=none]; f2 -> output [arrowhead=none]; f3 -> output [arrowhead=none]; output -> end [arrowhead=none];
+}
