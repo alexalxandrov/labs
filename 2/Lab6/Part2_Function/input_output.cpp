@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cmath>
 #include <limits>
 void GetData(double& x, double& a, double& b, int& method)
 {
@@ -6,7 +7,7 @@ void GetData(double& x, double& a, double& b, int& method)
     do {
         std::cout << "Введите x, a (>0), b: ";
         if (std::cin >> x >> a >> b) {
-            valid = a > 0;
+            valid = std::isfinite(x) && std::isfinite(a) && std::isfinite(b) && a > 0;
         } else {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
