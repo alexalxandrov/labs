@@ -6,3 +6,7 @@
 # macOS metadata
 .DS_Store
 **/._*
+
+# Python cache
+__pycache__/
+*.py[cod]

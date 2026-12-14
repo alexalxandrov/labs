@@ -7,6 +7,7 @@ on:
       - final-submission
       - submission-final-kartashov-bks2604
       - real-window-screenshots
+      - docx-report-copies-20261214
     paths:
       - '2/**'
       - '.github/workflows/capture-reports.yml'
@@ -41,7 +42,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y g++ cmake make graphviz xvfb xterm xdotool imagemagick fonts-dejavu-core qtbase5-dev qt5-qmake openbox tint2 x11-xserver-utils util-linux
           python -m pip install --upgrade pip
-          python -m pip install reportlab pypdf pymupdf pexpect pillow
+          python -m pip install reportlab pypdf pymupdf pexpect pillow python-docx
 
       - name: Remove obsolete illustrative screenshots
         run: |
@@ -61,8 +62,20 @@ jobs:
       - name: Generate clean standalone PDFs and submission archive
         run: python 2/reports/create_final_reports.py
 
-      - name: Validate all PDFs, screenshots, source files and ZIP
+      - name: Create editable DOCX copies of all reports
+        run: python 2/reports/create_docx_reports.py
+
+      - name: Validate all PDF and DOCX reports, screenshots, source files and ZIPs
         run: python 2/reports/validate_submission.py
+
+      - name: Upload the finished reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-reports-pdf-docx
+          path: |
+            2/Lab*/Отчет_ЛР*.docx
+            2/Отчеты_DOCX_вариант15.zip
+            2/Пакет_для_сдачи_вариант15.zip
 
       - name: Commit the final reports, screenshots, diagrams and submission package
         run: |
