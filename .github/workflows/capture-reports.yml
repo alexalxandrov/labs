@@ -1,0 +1,54 @@
+name: Refresh lab screenshots and reports
+
+on:
+  push:
+    branches:
+      - fix-course-requirements
+    paths:
+      - '2/**'
+      - '.github/workflows/capture-reports.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture-and-build:
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[generated artifacts]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install capture and report dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ graphviz xvfb xterm xdotool imagemagick fonts-dejavu-core
+          python -m pip install --upgrade pip
+          python -m pip install reportlab pypdf pymupdf
+
+      - name: Compile, run, capture and update reports
+        run: python 2/reports/capture_and_update_reports.py
+
+      - name: Commit generated diagrams, real terminal captures and updated PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 2/reports/diagrams/*.png
+          git add 2/reports/diagrams/исправленные/*.png
+          git add 2/reports/screenshots/actual/*.png
+          git add 2/Lab*/Отчет_ЛР*_актуализированный.pdf
+          if git diff --cached --quiet; then
+            echo "No generated files changed."
+            exit 0
+          fi
+          git commit -m "Refresh actual screenshots and lab reports [generated artifacts]"
+          git push
