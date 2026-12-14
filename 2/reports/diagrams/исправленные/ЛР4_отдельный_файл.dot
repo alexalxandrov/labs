@@ -1,0 +1,26 @@
+digraph LR4Separate {
+  graph [rankdir=TB, splines=ortho, nodesep=0.45, ranksep=0.55, pad=0.3, bgcolor="white", fontname="Arial", labelloc=t, fontsize=18, label="Лабораторная работа 4. Функция в отдельном файле"];
+  node [fontname="Arial", fontsize=12, color="#24415c", penwidth=1.3, style="filled", fillcolor="#eef4f8", margin="0.18,0.10"];
+  edge [color="#24415c", penwidth=1.1, arrowhead=none];
+
+  subgraph cluster_main {
+    label="main.cpp";
+    style="rounded";
+    start [shape=oval, fillcolor="#eef4ee", label="Начало"];
+    input [shape=parallelogram, fillcolor="#e7f3ec", label="Ввести x и y"];
+    call [shape=box, label="Вызвать func(x, y)"];
+    output [shape=parallelogram, fillcolor="#e7f3ec", label="Вывести c"];
+    finish [shape=oval, fillcolor="#eef4ee", label="Конец"];
+    start -> input -> call -> output -> finish;
+  }
+
+  subgraph cluster_function {
+    label="function.cpp";
+    style="rounded";
+    fstart [shape=oval, fillcolor="#eef4ee", label="Начало func"];
+    calc [shape=box, label="Вычислить c по формуле варианта 15"];
+    ret [shape=parallelogram, fillcolor="#e7f3ec", label="Вернуть c"];
+    fend [shape=oval, fillcolor="#eef4ee", label="Конец func"];
+    fstart -> calc -> ret -> fend;
+  }
+}
