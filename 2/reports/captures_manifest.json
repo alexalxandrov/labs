@@ -262,6 +262,28 @@
   {
     "lab": 6,
     "program": "2/Lab6/Part2_Function",
+    "scenario": "Граница x равно 2 — метод 1",
+    "inputs": [
+      "2 2 3",
+      "1"
+    ],
+    "label": "Lab6 — Part2_Function — Граница x равно 2 — метод 1",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_2_метод_1_page_1.png"
+  },
+  {
+    "lab": 6,
+    "program": "2/Lab6/Part2_Function",
+    "scenario": "Граница x равно 2 — метод 2",
+    "inputs": [
+      "2 2 3",
+      "2"
+    ],
+    "label": "Lab6 — Part2_Function — Граница x равно 2 — метод 2",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_2_метод_2_page_1.png"
+  },
+  {
+    "lab": 6,
+    "program": "2/Lab6/Part2_Function",
     "scenario": "Средняя ветвь — метод 1",
     "inputs": [
       "2.5 2 3",
@@ -280,6 +302,28 @@
     ],
     "label": "Lab6 — Part2_Function — Средняя ветвь — метод 2",
     "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Средняя_ветвь_метод_2_page_1.png"
+  },
+  {
+    "lab": 6,
+    "program": "2/Lab6/Part2_Function",
+    "scenario": "Граница x равно 3 — метод 1",
+    "inputs": [
+      "3 2 3",
+      "1"
+    ],
+    "label": "Lab6 — Part2_Function — Граница x равно 3 — метод 1",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_3_метод_1_page_1.png"
+  },
+  {
+    "lab": 6,
+    "program": "2/Lab6/Part2_Function",
+    "scenario": "Граница x равно 3 — метод 2",
+    "inputs": [
+      "3 2 3",
+      "2"
+    ],
+    "label": "Lab6 — Part2_Function — Граница x равно 3 — метод 2",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_3_метод_2_page_1.png"
   },
   {
     "lab": 6,
