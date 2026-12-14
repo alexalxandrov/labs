@@ -232,7 +232,7 @@ def main():
     programs = compile_programs(root)
     by_lab = {}
     for relative_dir, binary in sorted(programs.items()):
-        lab_number = int(re.search(r"Lab(\\d+)", relative_dir).group(1))
+        lab_number = int(re.search(r"Lab(\d+)", relative_dir).group(1))
         for scenario in SCENARIOS[relative_dir]:
             images = execute_terminal(binary, relative_dir, scenario)
             for index, image_path in enumerate(images):
