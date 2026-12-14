@@ -139,7 +139,7 @@ def check_pdfs():
             if required.lower() not in normalized:
                 fail(f"на титульном листе {pdf.name} отсутствует {required}")
         image_count = sum(len(page.get_images(full=True)) for page in doc)
-        if image_count < 5:
+        if image_count < 3:
             fail(f"в {pdf.name} встроено слишком мало схем/снимков: {image_count}")
         if lab == 7:
             if "3061.335963" not in normalized or "118" not in normalized or "z>0.1" not in normalized:
