@@ -80,7 +80,7 @@ def check_source_code():
         if "QtCreator" in path.as_posix():
             continue
         text = path.read_text(encoding="utf-8")
-        if "system(\\"pause\\")" not in text:
+        if 'system("pause")' not in text:
             fail(f"нет Windows-паузы: {path.relative_to(ROOT)}")
         if "нажмите любую клавишу для завершения программы" not in text or "std::cin" not in text:
             fail(f"нет кроссплатформенного ожидания ввода: {path.relative_to(ROOT)}")
@@ -164,12 +164,14 @@ def check_pdfs():
         if image_count < 3:
             fail(f"в {pdf.name} встроено слишком мало схем/снимков: {image_count}")
         if lab == 7:
-            if "3061.335963" not in normalized or "118" not in normalized or "z>0.1" not in normalized:
-                fail("в ЛР7 отсутствует правильный результат z>0.1: сумма 3061.335963, количество 118")
+            if "3061.335963" not in normalized or "118" not in normalized or not re.search(r"z\\s*>\\s*0\\.1", normalized):
+                fail("в ЛР7 отсутствует правильный результат z > 0.1: сумма 3061.335963, количество 118")
         if lab == 8:
-            for expected_value in ["5^0", "5^1", "5^2", "5^3", "5^4"]:
-                if expected_value not in all_text:
-                    fail("в ЛР8 не приведена проверка степеней пятёрки")
+            for expected_value in ["200", "501", "626"]:
+                if expected_value not in normalized:
+                    fail("в ЛР8 отсутствует контрольная проверка граничных значений n")
+            if "наибольшее" not in normalized or "5" not in normalized:
+                fail("в ЛР8 отсутствует описание искомой степени пятёрки")
         if lab == 9:
             if "rand_max" not in normalized or "седлов" not in normalized:
                 fail("в ЛР9 отсутствует описание генератора или анализа седловых точек")
