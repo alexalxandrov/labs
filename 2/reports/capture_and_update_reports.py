@@ -339,23 +339,12 @@ def execute_terminal(binary, relative_dir, scenario):
         raise
 
 
-def build_all(root):
-    command = ["bash", "build_all.sh"]
-    result = run(
-        command,
-        cwd=root / "2",
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
-    return result.stdout
-
-
-def capture_build_log(build_log):
-    source_log = BUILD_DIR / "build.log"
+def capture_build_log(root):
     display_log = BUILD_DIR / "build_window.log"
-    source_log.write_text(build_log, encoding="utf-8")
-
-    command = "cat " + shlex.quote(str(source_log)) + "; sleep 20"
+    command = (
+        "cd " + shlex.quote(str(root / "2"))
+        + " && bash build_all.sh; status=$?; sleep 20; exit $status"
+    )
     process, window_id = start_program_window(
         "Сборка CMake и проектов C++", command, display_log
     )
@@ -363,11 +352,17 @@ def capture_build_log(build_log):
         wait_for_log_text(
             display_log,
             "All available variant 15 projects built successfully.",
-            timeout=60,
+            timeout=360,
         )
-        return capture_desktop_pages(
+        images = capture_desktop_pages(
             window_id, display_log, "2_Lab1_CMake_build"
         )
+        process.wait(timeout=30)
+        if process.returncode != 0:
+            raise RuntimeError(
+                f"Сборка проектов завершилась с кодом {process.returncode}"
+            )
+        return images
     finally:
         if process.poll() is None:
             process.terminate()
@@ -445,8 +440,7 @@ def main():
     start_desktop()
     render_diagrams(ROOT)
 
-    build_log = build_all(ROOT)
-    build_images = capture_build_log(build_log)
+    build_images = capture_build_log(ROOT)
     qt_images = capture_qt(ROOT)
     manifest = []
 
