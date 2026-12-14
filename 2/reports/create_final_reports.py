@@ -587,10 +587,14 @@ def validate_reports(outputs):
         for phrase in stale_phrases:
             if phrase.lower() in lower:
                 raise RuntimeError(f"В отчёте {pdf_path.name} обнаружен устаревший фрагмент: {phrase}")
-        if "матвеев олег игоревич" not in lower or "бкс2601-04" not in lower or "вариант" not in lower:
-            raise RuntimeError(f"Неверная идентификация студента/группы/варианта: {pdf_path.name}")
-        if "преподаватель" not in lower:
-            raise RuntimeError(f"На титульном листе не найдено поле преподавателя: {pdf_path.name}")
+        if "матвеев олег игоревич" not in lower or "бкс-2604" not in lower or "вариант" not in lower:
+            raise RuntimeError(f"Неверные данные на титульном листе: {pdf_path.name}")
+        if "карташов дмитрий александрович" not in lower:
+            raise RuntimeError(f"Не указано Ф.И.О. преподавателя: {pdf_path.name}")
+        if "бкс2601-04" in lower:
+            raise RuntimeError(f"В отчёте осталась старая группа: {pdf_path.name}")
+        if pdf_path.name == "Отчет_ЛР1.pdf" and "gitverse" in lower:
+            raise RuntimeError("В отчёте ЛР1 не должно быть упоминаний GitVerse.")
         image_count = sum(len(page.get_images(full=True)) for page in document)
         if image_count < 2:
             raise RuntimeError(f"В отчёте мало встроенных рисунков/скриншотов: {pdf_path.name}")
