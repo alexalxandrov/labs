@@ -5,7 +5,7 @@ if ! command -v dot >/dev/null 2>&1; then
     echo "Graphviz is required. Install Graphviz and run this script again." >&2
     exit 1
 fi
-for source in "$script_dir"/*.dot; do
+for source in "$script_dir"/diagrams/*.dot; do
     dot -Tpng -Gdpi=180 "$source" -o "${source%.dot}.png"
 done
 for source in "$script_dir"/diagrams/исправленные/*.dot; do
