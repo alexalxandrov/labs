@@ -71,43 +71,48 @@ def shot(window_id, path):
         raise RuntimeError(f"Не создан снимок окна: {path}")
 
 def execute_terminal(binary, relative_dir, scenario):
-    title = "LABCAP_" + safe_name(relative_dir + "_" + scenario["name"])
-    command = ["xterm", "-T", title, "-geometry", "145x42", "-sl", "500",
-               "-fa", "DejaVu Sans Mono", "-fs", "11", "-e", str(binary)]
-    env = os.environ.copy()
-    env["LANG"] = "C.UTF-8"
-    env["LC_ALL"] = "C.UTF-8"
-    process = subprocess.Popen(command, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    window_id = wait_window(title, process)
-    run(["xdotool", "windowfocus", "--sync", window_id])
-    time.sleep(0.4)
+    import io
+    import pexpect
+
+    child = pexpect.spawn(str(binary), encoding="utf-8", codec_errors="replace",
+                          timeout=120, dimensions=(42, 145))
+    captured = io.StringIO()
+    child.logfile_read = captured
     for value in scenario["inputs"]:
-        run(["xdotool", "type", "--clearmodifiers", "--delay", "65", "--window", window_id, value])
-        run(["xdotool", "key", "--window", window_id, "Return"])
-        time.sleep(0.25)
-    time.sleep(2.0)
-    if process.poll() is not None:
-        raise RuntimeError(f"Программа завершилась до снимка: {relative_dir}")
+        child.expect_exact(":")
+        child.sendline(value)
+    child.expect_exact("нажмите любую клавишу для завершения программы")
+    child.sendline("q")
+    child.expect(pexpect.EOF, timeout=15)
+    child.close()
+
+    lines = captured.getvalue().splitlines()
+    if not lines:
+        raise RuntimeError("Программа не выдала консольный вывод: " + relative_dir)
     stem = safe_name(relative_dir.replace("/", "_") + "_" + scenario["name"])
-    first = CAPTURE_DIR / f"{stem}.png"
-    shot(window_id, first)
-    images = [first]
-    if relative_dir == "2/Lab7/Part2":
-        for page in range(1, 4):
-            run(["xdotool", "key", "--window", window_id, "Shift+Prior"])
-            time.sleep(0.25)
-            image_path = CAPTURE_DIR / f"{stem}_таблица_{page}.png"
-            shot(window_id, image_path)
-            images.append(image_path)
-        for _ in range(3):
-            run(["xdotool", "key", "--window", window_id, "Shift+Next"])
-    run(["xdotool", "type", "--clearmodifiers", "--window", window_id, "q"])
-    run(["xdotool", "key", "--window", window_id, "Return"])
-    try:
-        process.wait(timeout=8)
-    except subprocess.TimeoutExpired:
+    images = []
+    page_size = 35
+    for page, offset in enumerate(range(0, len(lines), page_size), start=1):
+        text_file = BUILD_DIR / f"{stem}_page_{page}.txt"
+        text_file.write_text("\n".join(lines[offset:offset + page_size]) + "\n", encoding="utf-8")
+        title = "LABCAP_" + safe_name(stem + f"_page_{page}")
+        command = [
+            "xterm", "-T", title, "-geometry", "145x42", "-sl", "300",
+            "-fa", "DejaVu Sans Mono", "-fs", "11", "-hold", "-e",
+            "cat", str(text_file),
+        ]
+        process = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        window_id = wait_window(title, process)
+        time.sleep(0.4)
+        image_path = CAPTURE_DIR / f"{stem}_page_{page}.png"
+        shot(window_id, image_path)
+        images.append(image_path)
         process.terminate()
-        process.wait(timeout=3)
+        try:
+            process.wait(timeout=3)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait(timeout=3)
     return images
 
 def compile_programs(root):
@@ -164,7 +169,8 @@ def create_report(lab_number, captures, output, root):
     appendix = BUILD_DIR / f"lab{lab_number}_appendix.pdf"
     story = [Paragraph(f"Лабораторная работа {lab_number}. Актуализация результатов", heading)]
     story.append(Paragraph(escape(NOTES.get(lab_number, "Контрольные запуски текущей версии программы.")), body))
-    story.append(Paragraph("Снимки получены непосредственно из окон терминала после сборки и запуска программ. Тестовые значения вводились автоматически с клавиатуры; на изображениях показан вывод исполняемых программ.", body))
+    story.append(Paragraph("Программы собраны и запущены в интерактивной псевдотерминальной сессии. Тестовые значения автоматически поданы во входной PTY; на снимках показан фактический консольный вывод исполняемых программ.", body))
+    story.append(Paragraph("Этот раздел актуализации является действующей версией результатов и листингов и заменяет более ранние значения, если они расходятся с приведёнными ниже контрольными запусками и исходным кодом.", body))
     for image_path, label, inputs in captures:
         story.append(PageBreak())
         story.append(Paragraph("Контрольный запуск: " + escape(label), heading))
@@ -220,7 +226,7 @@ def create_report(lab_number, captures, output, root):
 
 def main():
     ensure_x_session()
-    for command in ("g++", "xterm", "xdotool", "import", "dot"):
+    for command in ("g++", "xterm", "import", "dot"):
         if not shutil.which(command):
             raise RuntimeError("Не найдена обязательная программа: " + command)
     root = ROOT
