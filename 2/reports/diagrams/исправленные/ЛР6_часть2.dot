@@ -1,20 +1,24 @@
 digraph G {
   graph [rankdir=TB, splines=ortho, nodesep=0.38, ranksep=0.45, bgcolor="white", pad=0.18];
-  node [fontname="Tinos", fontsize=12, color="#202020", penwidth=1.25, margin="0.16,0.10"];
-  edge [fontname="Tinos", fontsize=10, color="#202020", penwidth=1.1, arrowsize=0.7];
+  node [fontname="DejaVu Sans", fontsize=12, color="#202020", penwidth=1.25, margin="0.16,0.10"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#202020", penwidth=1.1, arrowsize=0.7, arrowhead=none];
   start [shape=oval, label="Начало"];
-  input [shape=parallelogram, label="Ввести x, a, y и способ"];
-  first [shape=diamond, label="x > 0?"];
-  second [shape=diamond, label="x · y < 2?"];
-  f1 [shape=box, label="s = (1 + xa) · max(x,y)\nВетвь 1"];
-  f2 [shape=box, label="s = min(x², sin y, cos(ay))\nВетвь 2"];
-  f3 [shape=box, label="s = x + a² / y\nВетвь 3"];
+  input [shape=parallelogram, label="Ввести x, a, b и способ"];
+  first [shape=diamond, label="x < 2?"];
+  second [shape=diamond, label="x > 3?"];
+  f1 [shape=box, label="s = a·sin(x) + b·cos(x)\nВетвь 1"];
+  f2 [shape=box, label="s = max(x³, exp(x), 1000)\nВетвь 2"];
+  f3 [shape=box, label="s = min(sin(x)/x, max(aˣ, x³), x·ln²(x))\nВетвь 3"];
   output [shape=parallelogram, label="Вывести s и номер ветви"];
   finish [shape=oval, label="Конец"];
-  start -> input -> first;
-  first -> f1 [label="Да"];
-  first -> second [label="Нет"];
-  second -> f2 [label="Да"];
-  second -> f3 [label="Нет"];
-  f1 -> output; f2 -> output; f3 -> output; output -> finish;
+  start -> input;
+  input -> first;
+  first -> f1 [label="Да", arrowhead=normal];
+  first -> second [label="Нет", arrowhead=normal];
+  second -> f2 [label="Да", arrowhead=normal];
+  second -> f3 [label="Нет", arrowhead=normal];
+  f1 -> output;
+  f2 -> output;
+  f3 -> output;
+  output -> finish;
 }
