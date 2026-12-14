@@ -215,7 +215,7 @@ def capture_text_window(title, text, output_stem):
 
     for page, offset in enumerate(range(0, len(lines), page_size), start=1):
         shown_lines = [title] + lines[offset:offset + page_size]
-        screen_text = "\\x1b[2J\\x1b[H" + "\\n".join(shown_lines) + "\\n"
+        screen_text = "\x1b[2J\x1b[H" + "\n".join(shown_lines) + "\n"
         terminal["writer"].write(screen_text)
         terminal["writer"].flush()
         time.sleep(0.35)
