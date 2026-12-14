@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import atexit
 import json
 import os
 import re
@@ -15,6 +16,7 @@ REPORTS = LAB_ROOT / "reports"
 CAPTURE_DIR = REPORTS / "screenshots" / "actual"
 BUILD_DIR = REPORTS / ".build"
 MANIFEST = REPORTS / "captures_manifest.json"
+CAPTURE_TERMINAL = None
 
 SCENARIOS = {
     "2/Lab1": [
@@ -103,7 +105,10 @@ def ensure_x_session():
         raise RuntimeError("Не найдены DISPLAY и xvfb-run.")
     os.execvp(
         wrapper,
-        [wrapper, "-a", sys.executable, str(Path(__file__).resolve()), "--inside-xvfb"],
+        [
+            wrapper, "-a", "-s", "-screen 0 1920x1080x24 -ac -nolisten tcp",
+            sys.executable, str(Path(__file__).resolve()), "--inside-xvfb",
+        ],
     )
 
 
@@ -137,36 +142,88 @@ def shot(window_id, path):
         raise RuntimeError(f"Не создан снимок окна: {path}")
 
 
-def capture_text_window(title, text, output_stem):
-    lines = text.splitlines() or ["(пустой вывод)"]
-    page_size = 9
-    images = []
-    for page, offset in enumerate(range(0, len(lines), page_size), start=1):
-        text_file = BUILD_DIR / f"{output_stem}_page_{page}.txt"
-        text_file.write_text(
-            "\n".join(lines[offset:offset + page_size]) + "\n",
-            encoding="utf-8",
-        )
-        window_title = f"CAPTURE_{safe_name(title)}_{page}"
-        command = [
-            "xterm", "-T", window_title, "-geometry", "80x14", "-sl", "300",
-            "-fa", "DejaVu Sans Mono", "-fs", "16", "-hold", "-e",
-            "cat", str(text_file),
-        ]
-        process = subprocess.Popen(
-            command, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE
-        )
-        window_id = wait_window(window_title, process)
-        time.sleep(0.4)
-        image_path = CAPTURE_DIR / f"{output_stem}_page_{page}.png"
-        shot(window_id, image_path)
-        images.append(image_path)
+def start_capture_terminal():
+    global CAPTURE_TERMINAL
+    if CAPTURE_TERMINAL is not None:
+        return CAPTURE_TERMINAL
+
+    fifo = BUILD_DIR / "capture_terminal.fifo"
+    if fifo.exists():
+        fifo.unlink()
+    os.mkfifo(fifo)
+
+    title = "CAPTURE_TERMINAL"
+    command = [
+        "xterm", "-T", title, "-geometry", "80x14", "-sl", "300",
+        "-fa", "DejaVu Sans Mono", "-fs", "16", "-hold", "-e",
+        "cat", str(fifo),
+    ]
+    process = subprocess.Popen(
+        command, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE
+    )
+    try:
+        window_id = wait_window(title, process)
+        writer = open(fifo, "w", encoding="utf-8", buffering=1)
+    except Exception:
+        process.terminate()
+        process.wait(timeout=3)
+        if fifo.exists():
+            fifo.unlink()
+        raise
+
+    CAPTURE_TERMINAL = {
+        "process": process,
+        "window_id": window_id,
+        "writer": writer,
+        "fifo": fifo,
+    }
+    return CAPTURE_TERMINAL
+
+
+def close_capture_terminal():
+    global CAPTURE_TERMINAL
+    if CAPTURE_TERMINAL is None:
+        return
+
+    process = CAPTURE_TERMINAL["process"]
+    writer = CAPTURE_TERMINAL["writer"]
+    fifo = CAPTURE_TERMINAL["fifo"]
+
+    try:
+        writer.close()
+    except Exception:
+        pass
+
+    if process.poll() is None:
         process.terminate()
         try:
             process.wait(timeout=3)
         except subprocess.TimeoutExpired:
             process.kill()
             process.wait(timeout=3)
+
+    if fifo.exists():
+        fifo.unlink()
+    CAPTURE_TERMINAL = None
+
+
+def capture_text_window(title, text, output_stem):
+    lines = text.splitlines() or ["(пустой вывод)"]
+    page_size = 9
+    images = []
+    terminal = start_capture_terminal()
+
+    for page, offset in enumerate(range(0, len(lines), page_size), start=1):
+        shown_lines = [title] + lines[offset:offset + page_size]
+        screen_text = "\\x1b[2J\\x1b[H" + "\\n".join(shown_lines) + "\\n"
+        terminal["writer"].write(screen_text)
+        terminal["writer"].flush()
+        time.sleep(0.35)
+
+        image_path = CAPTURE_DIR / f"{output_stem}_page_{page}.png"
+        shot(terminal["window_id"], image_path)
+        images.append(image_path)
+
     return images
 
 
@@ -323,4 +380,5 @@ def main():
 
 
 if __name__ == "__main__":
+    atexit.register(close_capture_terminal)
     main()
