@@ -1,11 +1,33 @@
 [
   {
     "lab": 1,
+    "program": "CMake build",
+    "scenario": "Сборка проектов CMake и C++",
+    "inputs": [],
+    "label": "Сборка CMake и проектов C++",
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab1_CMake_build_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab1_CMake_build_desktop_page_1.png"
+  },
+  {
+    "lab": 1,
+    "program": "Qt Creator",
+    "scenario": "Графическое приложение Hello Qt",
+    "inputs": [],
+    "label": "Окно приложения Qt Widgets",
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab1_Qt_GUI_window.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab1_Qt_GUI_desktop.png"
+  },
+  {
+    "lab": 1,
     "program": "2/Lab1",
     "scenario": "Консольное приложение",
     "inputs": [],
     "label": "Lab1 — Консольное приложение",
-    "image": "2/reports/screenshots/actual/2_Lab1_Консольное_приложение_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab1_Консольное_приложение_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab1_Консольное_приложение_desktop_page_1.png"
   },
   {
     "lab": 3,
@@ -15,7 +37,9 @@
       "-1.462 0.577"
     ],
     "label": "Lab3 — Тест 1",
-    "image": "2/reports/screenshots/actual/2_Lab3_Тест_1_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab3_Тест_1_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab3_Тест_1_desktop_page_1.png"
   },
   {
     "lab": 3,
@@ -25,7 +49,9 @@
       "1 0.5"
     ],
     "label": "Lab3 — Тест 2",
-    "image": "2/reports/screenshots/actual/2_Lab3_Тест_2_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab3_Тест_2_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab3_Тест_2_desktop_page_1.png"
   },
   {
     "lab": 3,
@@ -35,7 +61,9 @@
       "-0.5 1.2"
     ],
     "label": "Lab3 — Тест 3",
-    "image": "2/reports/screenshots/actual/2_Lab3_Тест_3_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab3_Тест_3_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab3_Тест_3_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -45,7 +73,9 @@
       "-1.462 0.577"
     ],
     "label": "Lab4 — pr1 — Тест 1",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr1_Тест_1_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr1_Тест_1_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr1_Тест_1_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -55,7 +85,9 @@
       "1 0.5"
     ],
     "label": "Lab4 — pr1 — Тест 2",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr1_Тест_2_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr1_Тест_2_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr1_Тест_2_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -65,7 +97,9 @@
       "-0.5 1.2"
     ],
     "label": "Lab4 — pr1 — Тест 3",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr1_Тест_3_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr1_Тест_3_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr1_Тест_3_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -75,7 +109,9 @@
       "-1.462 0.577"
     ],
     "label": "Lab4 — pr2 — Тест 1",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr2_Тест_1_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr2_Тест_1_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr2_Тест_1_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -85,7 +121,9 @@
       "1 0.5"
     ],
     "label": "Lab4 — pr2 — Тест 2",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr2_Тест_2_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr2_Тест_2_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr2_Тест_2_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -95,7 +133,9 @@
       "-0.5 1.2"
     ],
     "label": "Lab4 — pr2 — Тест 3",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr2_Тест_3_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr2_Тест_3_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr2_Тест_3_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -105,7 +145,9 @@
       "-1.462 0.577"
     ],
     "label": "Lab4 — pr3 — Тест 1",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr3_Тест_1_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr3_Тест_1_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr3_Тест_1_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -115,7 +157,9 @@
       "1 0.5"
     ],
     "label": "Lab4 — pr3 — Тест 2",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr3_Тест_2_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr3_Тест_2_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr3_Тест_2_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -125,7 +169,9 @@
       "-0.5 1.2"
     ],
     "label": "Lab4 — pr3 — Тест 3",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr3_Тест_3_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr3_Тест_3_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr3_Тест_3_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -135,7 +181,9 @@
       "-1.462 0.577"
     ],
     "label": "Lab4 — pr4 — Тест 1",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr4_Тест_1_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr4_Тест_1_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr4_Тест_1_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -145,7 +193,9 @@
       "1 0.5"
     ],
     "label": "Lab4 — pr4 — Тест 2",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr4_Тест_2_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr4_Тест_2_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr4_Тест_2_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -155,7 +205,9 @@
       "-0.5 1.2"
     ],
     "label": "Lab4 — pr4 — Тест 3",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr4_Тест_3_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr4_Тест_3_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr4_Тест_3_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -165,7 +217,9 @@
       "-1.462 0.577"
     ],
     "label": "Lab4 — pr5 — Тест 1",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr5_Тест_1_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr5_Тест_1_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr5_Тест_1_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -175,7 +229,9 @@
       "1 0.5"
     ],
     "label": "Lab4 — pr5 — Тест 2",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr5_Тест_2_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr5_Тест_2_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr5_Тест_2_desktop_page_1.png"
   },
   {
     "lab": 4,
@@ -185,7 +241,9 @@
       "-0.5 1.2"
     ],
     "label": "Lab4 — pr5 — Тест 3",
-    "image": "2/reports/screenshots/actual/2_Lab4_pr5_Тест_3_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr5_Тест_3_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab4_pr5_Тест_3_desktop_page_1.png"
   },
   {
     "lab": 5,
@@ -195,7 +253,9 @@
       "6.283185307 12.566370614 18.849555922"
     ],
     "label": "Lab5 — Три окружности",
-    "image": "2/reports/screenshots/actual/2_Lab5_Три_окружности_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab5_Три_окружности_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab5_Три_окружности_desktop_page_1.png"
   },
   {
     "lab": 6,
@@ -205,7 +265,9 @@
       "-1.5 0"
     ],
     "label": "Lab6 — Part1_Glasses — Точка в левом квадрате",
-    "image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_в_левом_квадрате_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_в_левом_квадрате_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_в_левом_квадрате_desktop_page_1.png"
   },
   {
     "lab": 6,
@@ -215,7 +277,9 @@
       "1.5 0"
     ],
     "label": "Lab6 — Part1_Glasses — Точка в правом квадрате",
-    "image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_в_правом_квадрате_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_в_правом_квадрате_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_в_правом_квадрате_desktop_page_1.png"
   },
   {
     "lab": 6,
@@ -225,7 +289,9 @@
       "0 1"
     ],
     "label": "Lab6 — Part1_Glasses — Точка на дуге",
-    "image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_на_дуге_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_на_дуге_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_на_дуге_desktop_page_1.png"
   },
   {
     "lab": 6,
@@ -235,7 +301,9 @@
       "0 0"
     ],
     "label": "Lab6 — Part1_Glasses — Точка вне области",
-    "image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_вне_области_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_вне_области_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_вне_области_desktop_page_1.png"
   },
   {
     "lab": 6,
@@ -246,7 +314,9 @@
       "1"
     ],
     "label": "Lab6 — Part2_Function — Ветвь x меньше 2 — метод 1",
-    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_меньше_2_метод_1_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_меньше_2_метод_1_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_меньше_2_метод_1_desktop_page_1.png"
   },
   {
     "lab": 6,
@@ -257,7 +327,9 @@
       "2"
     ],
     "label": "Lab6 — Part2_Function — Ветвь x меньше 2 — метод 2",
-    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_меньше_2_метод_2_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_меньше_2_метод_2_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_меньше_2_метод_2_desktop_page_1.png"
   },
   {
     "lab": 6,
@@ -268,7 +340,9 @@
       "1"
     ],
     "label": "Lab6 — Part2_Function — Граница x равно 2 — метод 1",
-    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_2_метод_1_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_2_метод_1_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_2_метод_1_desktop_page_1.png"
   },
   {
     "lab": 6,
@@ -279,7 +353,9 @@
       "2"
     ],
     "label": "Lab6 — Part2_Function — Граница x равно 2 — метод 2",
-    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_2_метод_2_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_2_метод_2_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_2_метод_2_desktop_page_1.png"
   },
   {
     "lab": 6,
@@ -290,7 +366,9 @@
       "1"
     ],
     "label": "Lab6 — Part2_Function — Средняя ветвь — метод 1",
-    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Средняя_ветвь_метод_1_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Средняя_ветвь_метод_1_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Средняя_ветвь_метод_1_desktop_page_1.png"
   },
   {
     "lab": 6,
@@ -301,7 +379,9 @@
       "2"
     ],
     "label": "Lab6 — Part2_Function — Средняя ветвь — метод 2",
-    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Средняя_ветвь_метод_2_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Средняя_ветвь_метод_2_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Средняя_ветвь_метод_2_desktop_page_1.png"
   },
   {
     "lab": 6,
@@ -312,7 +392,9 @@
       "1"
     ],
     "label": "Lab6 — Part2_Function — Граница x равно 3 — метод 1",
-    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_3_метод_1_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_3_метод_1_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_3_метод_1_desktop_page_1.png"
   },
   {
     "lab": 6,
@@ -323,7 +405,9 @@
       "2"
     ],
     "label": "Lab6 — Part2_Function — Граница x равно 3 — метод 2",
-    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_3_метод_2_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_3_метод_2_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Граница_x_равно_3_метод_2_desktop_page_1.png"
   },
   {
     "lab": 6,
@@ -334,7 +418,9 @@
       "1"
     ],
     "label": "Lab6 — Part2_Function — Ветвь x больше 3 — метод 1",
-    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_больше_3_метод_1_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_больше_3_метод_1_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_больше_3_метод_1_desktop_page_1.png"
   },
   {
     "lab": 6,
@@ -345,7 +431,9 @@
       "2"
     ],
     "label": "Lab6 — Part2_Function — Ветвь x больше 3 — метод 2",
-    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_больше_3_метод_2_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_больше_3_метод_2_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_больше_3_метод_2_desktop_page_1.png"
   },
   {
     "lab": 7,
@@ -357,31 +445,9 @@
       "0.1"
     ],
     "label": "Lab7 — Part1 — Табуляция варианта 15",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part1_Табуляция_варианта_15_page_1.png"
-  },
-  {
-    "lab": 7,
-    "program": "2/Lab7/Part1",
-    "scenario": "Табуляция варианта 15",
-    "inputs": [
-      "0.1",
-      "1.5",
-      "0.1"
-    ],
-    "label": "Lab7 — Part1 — Табуляция варианта 15 — продолжение 2",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part1_Табуляция_варианта_15_page_2.png"
-  },
-  {
-    "lab": 7,
-    "program": "2/Lab7/Part1",
-    "scenario": "Табуляция варианта 15",
-    "inputs": [
-      "0.1",
-      "1.5",
-      "0.1"
-    ],
-    "label": "Lab7 — Part1 — Табуляция варианта 15 — продолжение 3",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part1_Табуляция_варианта_15_page_3.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part1_Табуляция_варианта_15_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab7_Part1_Табуляция_варианта_15_desktop_page_1.png"
   },
   {
     "lab": 7,
@@ -396,7 +462,9 @@
       "0.3"
     ],
     "label": "Lab7 — Part2 — Двумерная сетка варианта 15",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_desktop_page_1.png"
   },
   {
     "lab": 7,
@@ -411,7 +479,9 @@
       "0.3"
     ],
     "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 2",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_2.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_window_page_2.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_desktop_page_2.png"
   },
   {
     "lab": 7,
@@ -426,7 +496,9 @@
       "0.3"
     ],
     "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 3",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_3.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_window_page_3.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_desktop_page_3.png"
   },
   {
     "lab": 7,
@@ -441,7 +513,9 @@
       "0.3"
     ],
     "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 4",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_4.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_window_page_4.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_desktop_page_4.png"
   },
   {
     "lab": 7,
@@ -456,7 +530,9 @@
       "0.3"
     ],
     "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 5",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_5.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_window_page_5.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_desktop_page_5.png"
   },
   {
     "lab": 7,
@@ -471,7 +547,9 @@
       "0.3"
     ],
     "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 6",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_6.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_window_page_6.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_desktop_page_6.png"
   },
   {
     "lab": 7,
@@ -486,7 +564,9 @@
       "0.3"
     ],
     "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 7",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_7.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_window_page_7.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_desktop_page_7.png"
   },
   {
     "lab": 7,
@@ -501,112 +581,9 @@
       "0.3"
     ],
     "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 8",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_8.png"
-  },
-  {
-    "lab": 7,
-    "program": "2/Lab7/Part2",
-    "scenario": "Двумерная сетка варианта 15",
-    "inputs": [
-      "-2",
-      "5",
-      "0.7",
-      "0",
-      "3",
-      "0.3"
-    ],
-    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 9",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_9.png"
-  },
-  {
-    "lab": 7,
-    "program": "2/Lab7/Part2",
-    "scenario": "Двумерная сетка варианта 15",
-    "inputs": [
-      "-2",
-      "5",
-      "0.7",
-      "0",
-      "3",
-      "0.3"
-    ],
-    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 10",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_10.png"
-  },
-  {
-    "lab": 7,
-    "program": "2/Lab7/Part2",
-    "scenario": "Двумерная сетка варианта 15",
-    "inputs": [
-      "-2",
-      "5",
-      "0.7",
-      "0",
-      "3",
-      "0.3"
-    ],
-    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 11",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_11.png"
-  },
-  {
-    "lab": 7,
-    "program": "2/Lab7/Part2",
-    "scenario": "Двумерная сетка варианта 15",
-    "inputs": [
-      "-2",
-      "5",
-      "0.7",
-      "0",
-      "3",
-      "0.3"
-    ],
-    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 12",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_12.png"
-  },
-  {
-    "lab": 7,
-    "program": "2/Lab7/Part2",
-    "scenario": "Двумерная сетка варианта 15",
-    "inputs": [
-      "-2",
-      "5",
-      "0.7",
-      "0",
-      "3",
-      "0.3"
-    ],
-    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 13",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_13.png"
-  },
-  {
-    "lab": 7,
-    "program": "2/Lab7/Part2",
-    "scenario": "Двумерная сетка варианта 15",
-    "inputs": [
-      "-2",
-      "5",
-      "0.7",
-      "0",
-      "3",
-      "0.3"
-    ],
-    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 14",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_14.png"
-  },
-  {
-    "lab": 7,
-    "program": "2/Lab7/Part2",
-    "scenario": "Двумерная сетка варианта 15",
-    "inputs": [
-      "-2",
-      "5",
-      "0.7",
-      "0",
-      "3",
-      "0.3"
-    ],
-    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 15",
-    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_15.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_window_page_8.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_desktop_page_8.png"
   },
   {
     "lab": 8,
@@ -616,7 +593,9 @@
       "2"
     ],
     "label": "Lab8 — Граница n равно 2",
-    "image": "2/reports/screenshots/actual/2_Lab8_Граница_n_равно_2_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab8_Граница_n_равно_2_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab8_Граница_n_равно_2_desktop_page_1.png"
   },
   {
     "lab": 8,
@@ -626,7 +605,9 @@
       "200"
     ],
     "label": "Lab8 — Контроль n равно 200",
-    "image": "2/reports/screenshots/actual/2_Lab8_Контроль_n_равно_200_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab8_Контроль_n_равно_200_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab8_Контроль_n_равно_200_desktop_page_1.png"
   },
   {
     "lab": 8,
@@ -636,7 +617,9 @@
       "501"
     ],
     "label": "Lab8 — Граница n равно 501",
-    "image": "2/reports/screenshots/actual/2_Lab8_Граница_n_равно_501_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab8_Граница_n_равно_501_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab8_Граница_n_равно_501_desktop_page_1.png"
   },
   {
     "lab": 8,
@@ -646,7 +629,9 @@
       "626"
     ],
     "label": "Lab8 — Граница n равно 626",
-    "image": "2/reports/screenshots/actual/2_Lab8_Граница_n_равно_626_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab8_Граница_n_равно_626_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab8_Граница_n_равно_626_desktop_page_1.png"
   },
   {
     "lab": 8,
@@ -657,7 +642,9 @@
       "2"
     ],
     "label": "Lab8 — Повторный ввод при n равно 1",
-    "image": "2/reports/screenshots/actual/2_Lab8_Повторный_ввод_при_n_равно_1_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab8_Повторный_ввод_при_n_равно_1_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab8_Повторный_ввод_при_n_равно_1_desktop_page_1.png"
   },
   {
     "lab": 9,
@@ -668,7 +655,9 @@
       "-5 5"
     ],
     "label": "Lab9 — Минимальный массив N равно 1",
-    "image": "2/reports/screenshots/actual/2_Lab9_Минимальный_массив_N_равно_1_page_1.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab9_Минимальный_массив_N_равно_1_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab9_Минимальный_массив_N_равно_1_desktop_page_1.png"
   },
   {
     "lab": 9,
@@ -679,18 +668,9 @@
       "-10 10"
     ],
     "label": "Lab9 — Средний массив без седловой точки",
-    "image": "2/reports/screenshots/actual/2_Lab9_Средний_массив_без_седловой_точки_page_1.png"
-  },
-  {
-    "lab": 9,
-    "program": "2/Lab9",
-    "scenario": "Средний массив без седловой точки",
-    "inputs": [
-      "15",
-      "-10 10"
-    ],
-    "label": "Lab9 — Средний массив без седловой точки — продолжение 2",
-    "image": "2/reports/screenshots/actual/2_Lab9_Средний_массив_без_седловой_точки_page_2.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab9_Средний_массив_без_седловой_точки_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab9_Средний_массив_без_седловой_точки_desktop_page_1.png"
   },
   {
     "lab": 9,
@@ -701,40 +681,9 @@
       "-100 100"
     ],
     "label": "Lab9 — Максимальный массив N равно 100",
-    "image": "2/reports/screenshots/actual/2_Lab9_Максимальный_массив_N_равно_100_page_1.png"
-  },
-  {
-    "lab": 9,
-    "program": "2/Lab9",
-    "scenario": "Максимальный массив N равно 100",
-    "inputs": [
-      "100",
-      "-100 100"
-    ],
-    "label": "Lab9 — Максимальный массив N равно 100 — продолжение 2",
-    "image": "2/reports/screenshots/actual/2_Lab9_Максимальный_массив_N_равно_100_page_2.png"
-  },
-  {
-    "lab": 9,
-    "program": "2/Lab9",
-    "scenario": "Максимальный массив N равно 100",
-    "inputs": [
-      "100",
-      "-100 100"
-    ],
-    "label": "Lab9 — Максимальный массив N равно 100 — продолжение 3",
-    "image": "2/reports/screenshots/actual/2_Lab9_Максимальный_массив_N_равно_100_page_3.png"
-  },
-  {
-    "lab": 9,
-    "program": "2/Lab9",
-    "scenario": "Максимальный массив N равно 100",
-    "inputs": [
-      "100",
-      "-100 100"
-    ],
-    "label": "Lab9 — Максимальный массив N равно 100 — продолжение 4",
-    "image": "2/reports/screenshots/actual/2_Lab9_Максимальный_массив_N_равно_100_page_4.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab9_Максимальный_массив_N_равно_100_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab9_Максимальный_массив_N_равно_100_desktop_page_1.png"
   },
   {
     "lab": 9,
@@ -745,18 +694,9 @@
       "7 7"
     ],
     "label": "Lab9 — Одинаковые элементы a равно b",
-    "image": "2/reports/screenshots/actual/2_Lab9_Одинаковые_элементы_a_равно_b_page_1.png"
-  },
-  {
-    "lab": 9,
-    "program": "2/Lab9",
-    "scenario": "Одинаковые элементы a равно b",
-    "inputs": [
-      "10",
-      "7 7"
-    ],
-    "label": "Lab9 — Одинаковые элементы a равно b — продолжение 2",
-    "image": "2/reports/screenshots/actual/2_Lab9_Одинаковые_элементы_a_равно_b_page_2.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab9_Одинаковые_элементы_a_равно_b_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab9_Одинаковые_элементы_a_равно_b_desktop_page_1.png"
   },
   {
     "lab": 9,
@@ -767,18 +707,9 @@
       "10 -10"
     ],
     "label": "Lab9 — Автоматическая перестановка границ",
-    "image": "2/reports/screenshots/actual/2_Lab9_Автоматическая_перестановка_границ_page_1.png"
-  },
-  {
-    "lab": 9,
-    "program": "2/Lab9",
-    "scenario": "Автоматическая перестановка границ",
-    "inputs": [
-      "10",
-      "10 -10"
-    ],
-    "label": "Lab9 — Автоматическая перестановка границ — продолжение 2",
-    "image": "2/reports/screenshots/actual/2_Lab9_Автоматическая_перестановка_границ_page_2.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab9_Автоматическая_перестановка_границ_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab9_Автоматическая_перестановка_границ_desktop_page_1.png"
   },
   {
     "lab": 9,
@@ -790,22 +721,8 @@
       "0 0"
     ],
     "label": "Lab9 — Повторный ввод при N равно 0",
-    "image": "2/reports/screenshots/actual/2_Lab9_Повторный_ввод_при_N_равно_0_page_1.png"
-  },
-  {
-    "lab": 1,
-    "program": "CMake build",
-    "scenario": "Сборка проекта CMake и консольных проектов",
-    "inputs": [],
-    "label": "Реальный вывод сборки CMake и g++",
-    "image": "2/reports/screenshots/actual/2_Lab1_CMake_build_page_1.png"
-  },
-  {
-    "lab": 1,
-    "program": "Qt Creator",
-    "scenario": "Графическое приложение Hello Qt",
-    "inputs": [],
-    "label": "Работающее приложение Qt Widgets",
-    "image": "2/reports/screenshots/actual/2_Lab1_Qt_GUI.png"
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab9_Повторный_ввод_при_N_равно_0_window_page_1.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab9_Повторный_ввод_при_N_равно_0_desktop_page_1.png"
   }
 ]

@@ -120,26 +120,52 @@ def check_manifest_and_images():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     if len(manifest) < 45:
         fail(f"слишком мало контрольных снимков в манифесте: {len(manifest)}")
+
     per_lab = {lab: 0 for lab in LABS}
     for record in manifest:
-        image_path = ROOT / record["image"]
-        if not image_path.exists() or image_path.stat().st_size < 5000:
-            fail("отсутствует или слишком мал снимок: " + record["image"])
-        try:
-            with Image.open(image_path) as img:
-                img.verify()
-        except Exception as exc:
-            fail(f"повреждён PNG {image_path.name}: {exc}")
+        if record.get("capture_mode") != "full-desktop-and-real-window":
+            fail("в манифесте найден не настоящий снимок окна: " + record.get("label", ""))
+        window_path = ROOT / record["image"]
+        desktop_name = record.get("desktop_image")
+        if not desktop_name:
+            fail("нет отдельного снимка рабочего стола: " + record.get("label", ""))
+        desktop_path = ROOT / desktop_name
+
+        if record.get("program") == "Qt Creator":
+            window_limits = (1000, 200, 150)
+        else:
+            window_limits = (10000, 700, 300)
+
+        for image_path, minimum_size, minimum_width, minimum_height in [
+            (desktop_path, 20000, 1280, 720),
+            (window_path, *window_limits),
+        ]:
+            if not image_path.exists() or image_path.stat().st_size < minimum_size:
+                fail("отсутствует или слишком мал снимок: " + str(image_path.relative_to(ROOT)))
+            try:
+                with Image.open(image_path) as img:
+                    img.verify()
+                with Image.open(image_path) as img:
+                    if img.width < minimum_width or img.height < minimum_height:
+                        fail(
+                            f"неверный размер снимка {image_path.name}: "
+                            f"{img.width}x{img.height}"
+                        )
+            except Exception as exc:
+                fail(f"повреждён PNG {image_path.name}: {exc}")
+
         if record["lab"] in per_lab:
             per_lab[record["lab"]] += 1
+
     expected = {1: 3, 3: 3, 4: 15, 5: 1, 6: 14, 7: 5, 8: 5, 9: 6}
     for lab, count in expected.items():
         if per_lab[lab] < count:
             fail(f"для ЛР{lab} мало контрольных результатов: {per_lab[lab]} вместо {count} минимум")
+
     screenshots = list(CAPTURE_DIR.glob("*.png"))
-    if len(screenshots) < len(manifest):
-        fail("число PNG меньше числа записей в манифесте")
-    print(f"Снимки проверены: {len(screenshots)} PNG; распределение: {per_lab}.")
+    if len(screenshots) < 2 * len(manifest):
+        fail("для каждого результата должны быть сохранены снимок рабочего стола и снимок окна")
+    print(f"Снимки проверены: {len(screenshots)} PNG; результатов: {len(manifest)}; распределение: {per_lab}.")
 
 
 def check_pdfs():
@@ -171,8 +197,15 @@ def check_pdfs():
             if required.lower() not in normalized:
                 fail(f"на титульном листе {pdf.name} отсутствует {required}")
         image_count = sum(len(page.get_images(full=True)) for page in doc)
-        if image_count < 3:
-            fail(f"в {pdf.name} встроено слишком мало схем/снимков: {image_count}")
+        expected_screenshot_images = 2 * sum(
+            1 for record in json.loads(MANIFEST.read_text(encoding="utf-8"))
+            if record["lab"] == lab
+        )
+        if image_count < expected_screenshot_images + 1:
+            fail(
+                f"в {pdf.name} не встроены все пары скриншотов рабочего стола и окна: "
+                f"{image_count} изображений"
+            )
         if lab == 6:
             if "0.454649" not in normalized or "0.047040" not in normalized:
                 fail("в ЛР6 не проверены граничные значения x=2 и x=3 средней ветви")
