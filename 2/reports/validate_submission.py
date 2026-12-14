@@ -143,6 +143,11 @@ def check_manifest_and_images():
 
 
 def check_pdfs():
+    preview_dir = REPORTS / "validation-previews"
+    preview_dir.mkdir(parents=True, exist_ok=True)
+    for old_image in preview_dir.glob("*.png"):
+        old_image.unlink()
+
     for lab in LABS:
         pdf = LAB_ROOT / f"Lab{lab}" / f"Отчет_ЛР{lab}.pdf"
         if not pdf.exists() or pdf.stat().st_size < 30000:
