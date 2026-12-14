@@ -206,7 +206,7 @@ CONTENT = {
         "task": "Часть 1, вариант 15: построить таблицу y=x+1/x на [0.1;1.5] с шагом 0.1 и найти минимум. Часть 2: построить таблицу z(x,y) на x∈[−2;5] с шагом 0.7 и y∈[0;3] с шагом 0.3; вычислить сумму и количество значений, строго больших 0.1.",
         "formal": "Для части 1: y=x+1/x. Минимум на заданной сетке равен 2 при x=1. Для части 2: z=sin²(x³)+y, если −1≤x≤4 и 1≤y≤2; z=x−3+y, если −2<x<−1 и 0<y<1; в остальных случаях z=eˣ. Учитываются только значения z>0.1, без взятия модуля.",
         "algorithm": "Часть 1: вычислить количество шагов, установить начальный минимум, пройти цикл for по x и обновлять минимум. Часть 2: внешний цикл перебирает x, внутренний — y; для каждой пары вычисляется z, значение выводится в таблицу, при z>0.1 оно добавляется к сумме и увеличивает счётчик.",
-        "proof": "В части 1 на сетке минимальное значение равно 2 при x=1. В части 2 формируется сетка 11×11, то есть 121 пара (x,y). При проверке именно z>0.1 сумма равна 3061.335963, количество — 118. Условие |z|>0.1 дало бы другой результат и не соответствует реализованному варианту.",
+        "proof": "В части 1 на сетке минимальное значение равно 2 при x=1. В части 2 формируется сетка 11×11, то есть 121 пара (x,y). При проверке именно z>0.1 сумма равна 3061.335963, количество — 118. Модуль значения не используется: отрицательные значения не включаются в сумму и счётчик.",
         "conclusion": "Регулярный цикл и два вложенных цикла реализованы. Табличные результаты, минимум, сумма и счётчик проверены на контрольных диапазонах.",
         "tests": [
             ["Часть", "Диапазон и шаг", "Ожидаемый результат"],
@@ -332,7 +332,7 @@ def make_styles():
         ),
         "code": ParagraphStyle(
             "CodeListing", parent=styles["Code"], fontName=mono,
-            fontSize=6.5, leading=8, leftIndent=2 * mm, rightIndent=2 * mm,
+            fontSize=7.2, leading=8.5, leftIndent=2 * mm, rightIndent=2 * mm,
             spaceAfter=1 * mm,
         ),
     }
@@ -352,6 +352,14 @@ def add_table(story, data, styles, col_widths=None):
     for row_index, row in enumerate(data):
         cell_style = styles["table_header"] if row_index == 0 else styles["table"]
         converted.append([Paragraph(escape(str(value)), cell_style) for value in row])
+    if col_widths is None:
+        column_count = len(data[0])
+        if column_count == 2:
+            col_widths = [45 * mm, 129 * mm]
+        elif column_count == 3:
+            col_widths = [34 * mm, 55 * mm, 85 * mm]
+        elif column_count == 6:
+            col_widths = [24 * mm, 24 * mm, 30 * mm, 35 * mm, 30 * mm, 31 * mm]
     table = Table(converted, colWidths=col_widths, repeatRows=1, hAlign="LEFT")
     table.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#274766")),
