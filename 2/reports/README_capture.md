@@ -12,7 +12,7 @@
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y g++ graphviz xvfb xterm imagemagick fonts-dejavu-core
+sudo apt-get install -y g++ graphviz xvfb xterm xdotool imagemagick fonts-dejavu-core
 python3 -m pip install reportlab pypdf pymupdf pexpect
 python3 2/reports/capture_and_update_reports.py
 ```
