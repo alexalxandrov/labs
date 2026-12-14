@@ -7,6 +7,7 @@ from pathlib import Path
 
 import fitz
 from PIL import Image
+from docx import Document
 
 ROOT = Path(__file__).resolve().parents[2]
 LAB_ROOT = ROOT / "2"
@@ -14,6 +15,7 @@ REPORTS = LAB_ROOT / "reports"
 CAPTURE_DIR = REPORTS / "screenshots" / "actual"
 MANIFEST = REPORTS / "captures_manifest.json"
 PACKAGE = LAB_ROOT / "Пакет_для_сдачи_вариант15.zip"
+DOCX_PACKAGE = LAB_ROOT / "Отчеты_DOCX_вариант15.zip"
 
 LABS = [1, 3, 4, 5, 6, 7, 8, 9]
 REQUIRED_HEADINGS = [
@@ -257,6 +259,47 @@ def check_pdfs():
         print(f"{pdf.relative_to(ROOT)}: PDF OK; page previews generated.")
 
 
+
+def check_docx_reports():
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    for lab in LABS:
+        path = LAB_ROOT / f"Lab{lab}" / f"Отчет_ЛР{lab}.docx"
+        if not path.exists() or path.stat().st_size < 20000:
+            fail(f"не найден или слишком мал итоговый DOCX: {path}")
+        try:
+            document = Document(path)
+        except Exception as exc:
+            fail(f"не удалось открыть {path.name}: {exc}")
+        parts = [paragraph.text for paragraph in document.paragraphs]
+        for table in document.tables:
+            for row in table.rows:
+                parts.extend(cell.text for cell in row.cells)
+        normalized = re.sub(r"\s+", " ", " ".join(parts)).lower()
+        for heading in REQUIRED_HEADINGS:
+            if heading.lower() not in normalized:
+                fail(f"в {path.name} отсутствует раздел «{heading}»")
+        for required in ["Матвеев Олег Игоревич", "БКС-2604", "Карташов Дмитрий Александрович"]:
+            if required.lower() not in normalized:
+                fail(f"в {path.name} отсутствует {required}")
+        if lab == 1 and "gitverse" in normalized:
+            fail("в DOCX ЛР1 не должно быть упоминаний GitVerse")
+        if "бкс2601-04" in normalized:
+            fail(f"в DOCX {path.name} осталась старая группа")
+        record_count = sum(1 for record in manifest if record["lab"] == lab)
+        if len(document.inline_shapes) < record_count + 1:
+            fail(
+                f"в {path.name} мало изображений: найдено {len(document.inline_shapes)}, "
+                f"ожидалось не менее {record_count + 1}"
+            )
+        try:
+            with zipfile.ZipFile(path) as archive:
+                if archive.testzip():
+                    fail(f"повреждён архив DOCX: {path.name}")
+        except Exception as exc:
+            fail(f"не удалось проверить DOCX {path.name}: {exc}")
+        print(f"{path.relative_to(ROOT)}: DOCX OK; images={len(document.inline_shapes)}")
+
+
 def check_package():
     if not PACKAGE.exists() or PACKAGE.stat().st_size < 150000:
         fail("не создан архив итогового комплекта")
@@ -268,16 +311,29 @@ def check_package():
                 fail(f"в ZIP не включён отчёт ЛР{lab}")
         if not any(name.endswith("ПЕРЕД_СДАЧЕЙ.txt") for name in names):
             fail("в ZIP отсутствует инструкция перед отправкой")
+        for lab in LABS:
+            if not any(name.endswith(f"Отчет_ЛР{lab}.docx") for name in names):
+                fail(f"в ZIP не включён DOCX отчёт ЛР{lab}")
         broken = archive.testzip()
         if broken:
             fail(f"ошибка CRC в архиве: {broken}")
     print(f"ZIP-пакет проверен: {PACKAGE.stat().st_size} bytes.")
+    if not DOCX_PACKAGE.exists() or DOCX_PACKAGE.stat().st_size < 100000:
+        fail("не создан отдельный архив DOCX-отчётов")
+    with zipfile.ZipFile(DOCX_PACKAGE) as archive:
+        for lab in LABS:
+            if not any(name.endswith(f"Отчет_ЛР{lab}.docx") for name in archive.namelist()):
+                fail(f"в DOCX-архив не включён отчёт ЛР{lab}")
+        broken = archive.testzip()
+        if broken:
+            fail(f"ошибка CRC в DOCX-архиве: {broken}")
 
 
 def main():
     check_source_code()
     check_manifest_and_images()
     check_pdfs()
+    check_docx_reports()
     check_package()
     old_reports = list(LAB_ROOT.glob("Lab*/Отчет_ЛР*_актуализированный.pdf"))
     if old_reports:
