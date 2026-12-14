@@ -71,7 +71,7 @@ def check_source_code():
         fail("не найдены исходники C++")
     for path in source_files:
         text = path.read_text(encoding="utf-8")
-        if re.search(r"(^|\s)//|/\*", text):
+        if contains_cpp_comment(text):
             fail(f"в исходнике обнаружен комментарий: {path.relative_to(ROOT)}")
         if "#include <windows.h>" in text:
             if not re.search(r"#ifdef\s+win32\s*\n\s*#include\s*<windows\.h>", text):
