@@ -178,8 +178,28 @@ def check_pdfs():
         if lab == 9:
             if "rand_max" not in normalized or "седлов" not in normalized:
                 fail("в ЛР9 отсутствует описание генератора или анализа седловых точек")
+        preview_dir = REPORTS / "validation-previews"
+        preview_dir.mkdir(parents=True, exist_ok=True)
+        preview_pages = {0: "cover"}
+        section_targets = {
+            "схемы алгоритмов": "diagrams",
+            "программный код проекта": "code",
+            "результаты выполнения проекта": "results",
+            "заключение": "conclusion",
+        }
+        found_sections = set()
+        for page_index, page in enumerate(doc):
+            page_text = page.get_text().lower()
+            for marker, label in section_targets.items():
+                if marker in page_text and label not in found_sections:
+                    preview_pages[page_index] = label
+                    found_sections.add(label)
+        for page_index, label in preview_pages.items():
+            page = doc[page_index]
+            pixmap = page.get_pixmap(matrix=fitz.Matrix(1.2, 1.2), alpha=False)
+            pixmap.save(preview_dir / f"LR{lab}_{label}_page_{page_index + 1:02d}.png")
         doc.close()
-        print(f"{pdf.relative_to(ROOT)}: PDF OK.")
+        print(f"{pdf.relative_to(ROOT)}: PDF OK; page previews generated.")
 
 
 def check_package():
