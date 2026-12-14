@@ -228,7 +228,12 @@ def wait_for_log_text(log_path, text, start_at=0, timeout=30):
 
 def type_into_window(window_id, value):
     run(["xdotool", "windowactivate", "--sync", window_id])
-    run(["xdotool", "type", "--clearmodifiers", "--delay", "20", value])
+    subprocess.run(
+        ["xdotool", "type", "--clearmodifiers", "--delay", "20", "--file", "-"],
+        input=value,
+        check=True,
+        text=True,
+    )
     run(["xdotool", "key", "Return"])
 
 
