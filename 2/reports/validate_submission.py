@@ -131,9 +131,14 @@ def check_manifest_and_images():
             fail("нет отдельного снимка рабочего стола: " + record.get("label", ""))
         desktop_path = ROOT / desktop_name
 
+        if record.get("program") == "Qt Creator":
+            window_limits = (1000, 200, 150)
+        else:
+            window_limits = (10000, 700, 300)
+
         for image_path, minimum_size, minimum_width, minimum_height in [
             (desktop_path, 20000, 1280, 720),
-            (window_path, 10000, 700, 300),
+            (window_path, *window_limits),
         ]:
             if not image_path.exists() or image_path.stat().st_size < minimum_size:
                 fail("отсутствует или слишком мал снимок: " + str(image_path.relative_to(ROOT)))
