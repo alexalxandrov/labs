@@ -66,9 +66,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A .gitignore 2/build_all.sh 2/Lab1 2/Lab3 2/Lab4 2/Lab5 2/Lab6 2/Lab7 2/Lab8 2/Lab9
-          git add -A 2/reports
-          git add -A 2/Пакет_для_сдачи_вариант15.zip
+          git add -A .gitignore 2
+
           if git diff --cached --quiet; then
             echo "No generated files changed."
             exit 0
