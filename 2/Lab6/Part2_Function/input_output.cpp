@@ -1,8 +1,8 @@
 #include <iostream>
-void GetData(double& x, double& a, double& y, int& method)
+void GetData(double& x, double& a, double& b, int& method)
 {
-    std::cout << "Введите x, a и y: " << std::endl;
-    std::cin >> x >> a >> y;
+    std::cout << "Введите x, a и b: " << std::endl;
+    std::cin >> x >> a >> b;
     std::cout << "Способ вычисления (1 или 2): " << std::endl;
     std::cin >> method;
 }
