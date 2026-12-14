@@ -49,10 +49,10 @@ def check_source_code():
         fail("не найдены исходники C++")
     for path in source_files:
         text = path.read_text(encoding="utf-8")
-        if re.search(r"(^|\\s)//|/\\*", text):
+        if re.search(r"(^|\s)//|/\*", text):
             fail(f"в исходнике обнаружен комментарий: {path.relative_to(ROOT)}")
         if "#include <windows.h>" in text:
-            if not re.search(r"#ifdef\\s+win32\\s*\\n\\s*#include\\s*<windows\\.h>", text):
+            if not re.search(r"#ifdef\s+win32\s*\n\s*#include\s*<windows\.h>", text):
                 fail(f"windows.h не защищён условной компиляцией: {path.relative_to(ROOT)}")
     for path in sorted((LAB_ROOT).glob("Lab*/main.cpp")):
         if "QtCreator" in path.as_posix():
@@ -128,7 +128,7 @@ def check_pdfs():
         if doc.page_count < 8:
             fail(f"слишком мало страниц в {pdf.name}: {doc.page_count}")
         all_text = "\n".join(page.get_text() for page in doc)
-        normalized = re.sub(r"\\s+", " ", all_text).lower()
+        normalized = re.sub(r"\s+", " ", all_text).lower()
         for heading in REQUIRED_HEADINGS:
             if heading.lower() not in normalized:
                 fail(f"в {pdf.name} отсутствует раздел «{heading}»")
