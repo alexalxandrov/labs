@@ -138,7 +138,7 @@ def shot(window_id, path):
 
 def capture_text_window(title, text, output_stem):
     lines = text.splitlines() or ["(пустой вывод)"]
-    page_size = 34
+    page_size = 20
     images = []
     for page, offset in enumerate(range(0, len(lines), page_size), start=1):
         text_file = BUILD_DIR / f"{output_stem}_page_{page}.txt"
@@ -148,8 +148,8 @@ def capture_text_window(title, text, output_stem):
         )
         window_title = f"CAPTURE_{safe_name(title)}_{page}"
         command = [
-            "xterm", "-T", window_title, "-geometry", "145x42", "-sl", "300",
-            "-fa", "DejaVu Sans Mono", "-fs", "11", "-hold", "-e",
+            "xterm", "-T", window_title, "-geometry", "90x32", "-sl", "300",
+            "-fa", "DejaVu Sans Mono", "-fs", "14", "-hold", "-e",
             "cat", str(text_file),
         ]
         process = subprocess.Popen(
