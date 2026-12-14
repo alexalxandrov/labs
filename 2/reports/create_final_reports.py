@@ -444,8 +444,21 @@ def add_results(story, lab_number, manifest, styles):
         story.append(Paragraph(escape(record["label"]), styles["h2"]))
         if record.get("inputs"):
             add_paragraph(story, "Введённые значения: " + " ; ".join(record["inputs"]), styles["small"])
-        picture = ROOT / record["image"]
-        add_picture(story, picture, record["label"], styles)
+        desktop_image = record.get("desktop_image")
+        if not desktop_image:
+            raise RuntimeError(f"Для снимка {record['label']} нет изображения рабочего стола.")
+        add_picture(
+            story,
+            ROOT / desktop_image,
+            "Рабочий стол с открытым окном программы.",
+            styles,
+        )
+        add_picture(
+            story,
+            ROOT / record["image"],
+            "Окно программы с результатом выполнения.",
+            styles,
+        )
 
 
 def add_cover(story, lab_number, content, styles):
