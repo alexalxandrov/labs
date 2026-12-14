@@ -552,6 +552,40 @@
     "desktop_image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_desktop_page_6.png"
   },
   {
+    "lab": 7,
+    "program": "2/Lab7/Part2",
+    "scenario": "Двумерная сетка варианта 15",
+    "inputs": [
+      "-2",
+      "5",
+      "0.7",
+      "0",
+      "3",
+      "0.3"
+    ],
+    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 7",
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_window_page_7.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_desktop_page_7.png"
+  },
+  {
+    "lab": 7,
+    "program": "2/Lab7/Part2",
+    "scenario": "Двумерная сетка варианта 15",
+    "inputs": [
+      "-2",
+      "5",
+      "0.7",
+      "0",
+      "3",
+      "0.3"
+    ],
+    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 8",
+    "capture_mode": "full-desktop-and-real-window",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_window_page_8.png",
+    "desktop_image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_desktop_page_8.png"
+  },
+  {
     "lab": 8,
     "program": "2/Lab8",
     "scenario": "Граница n равно 2",
