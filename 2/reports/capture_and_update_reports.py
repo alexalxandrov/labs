@@ -154,7 +154,7 @@ def start_capture_terminal():
 
     title = "CAPTURE_TERMINAL"
     command = [
-        "xterm", "-T", title, "-geometry", "80x14", "-sl", "300",
+        "xterm", "-T", title, "-geometry", "80x12", "-sl", "300",
         "-fa", "DejaVu Sans Mono", "-fs", "16", "-hold", "-e",
         "cat", str(fifo),
     ]
@@ -215,7 +215,7 @@ def capture_text_window(title, text, output_stem):
 
     for page, offset in enumerate(range(0, len(lines), page_size), start=1):
         shown_lines = [title] + lines[offset:offset + page_size]
-        screen_text = "\x1b[2J\x1b[H" + "\n".join(shown_lines) + "\n"
+        screen_text = "\x1b[2J\x1b[H\x1b[?25l" + "\n".join(shown_lines) + "\n"
         terminal["writer"].write(screen_text)
         terminal["writer"].flush()
         time.sleep(0.35)
@@ -255,8 +255,10 @@ def execute_terminal(binary, relative_dir, scenario):
     if not output.strip():
         raise RuntimeError(f"Программа не выдала консольный вывод: {relative_dir}")
 
+    label = relative_dir.replace("2/", "").replace("/", " — ")
+    label += " — " + scenario["name"]
     stem = safe_name(relative_dir.replace("/", "_") + "_" + scenario["name"])
-    images = capture_text_window(stem, output, stem)
+    images = capture_text_window(label, output, stem)
     return images
 
 
