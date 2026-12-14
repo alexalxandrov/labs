@@ -1,23 +1,28 @@
-name: Refresh lab screenshots and reports
+name: Final variant 15 build, screenshots and reports
 
 on:
   push:
     branches:
       - main
-      - fix-course-requirements
+      - final-submission
     paths:
       - '2/**'
       - '.github/workflows/capture-reports.yml'
+      - '.gitignore'
   workflow_dispatch:
+
+concurrency:
+  group: final-submission-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
 
 jobs:
-  capture-and-build:
+  final-submission:
     if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[generated artifacts]') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,27 +34,43 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install capture and report dependencies
+      - name: Install C++, Qt, screenshot and PDF tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y g++ graphviz xvfb xterm xdotool imagemagick fonts-dejavu-core
+          sudo apt-get install -y g++ cmake make graphviz xvfb xterm xdotool imagemagick fonts-dejavu-core qtbase5-dev qt5-qmake
           python -m pip install --upgrade pip
-          python -m pip install reportlab pypdf pymupdf pexpect
+          python -m pip install reportlab pypdf pymupdf pexpect pillow
 
-      - name: Compile, run, capture and update reports
+      - name: Remove obsolete illustrative screenshots
+        run: |
+          rm -f 2/reports/screenshots/*.png
+          rm -f 2/reports/diagrams/ЛР1_схема.png
+          rm -f 2/reports/diagrams/ЛР1_схема_2.png
+          rm -f 2/reports/diagrams/ЛР3_схема.png
+          rm -f 2/reports/diagrams/ЛР4_схема.png
+          rm -f 2/reports/diagrams/ЛР5_схема.png
+
+      - name: Inspect packaged LMS requirements
+        run: python 2/reports/inspect_course_archive.py
+
+      - name: Build all C++11 and Qt projects, run every control test, capture output
         run: python 2/reports/capture_and_update_reports.py
 
-      - name: Commit generated diagrams, real terminal captures and updated PDFs
+      - name: Generate clean standalone PDFs and submission archive
+        run: python 2/reports/create_final_reports.py
+
+      - name: Validate all PDFs, screenshots, source files and ZIP
+        run: python 2/reports/validate_submission.py
+
+      - name: Commit the final reports, screenshots, diagrams and submission package
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add 2/reports/diagrams/*.png
-          git add 2/reports/diagrams/исправленные/*.png
-          git add 2/reports/screenshots/actual/*.png
-          git add 2/Lab*/Отчет_ЛР*_актуализированный.pdf
+          git add -A .gitignore 2
+
           if git diff --cached --quiet; then
             echo "No generated files changed."
             exit 0
           fi
-          git commit -m "Refresh actual screenshots and lab reports [generated artifacts]"
-          git push
+          git commit -m "Refresh final variant 15 reports and evidence [generated artifacts]"
+          git push origin "${{ github.ref_name }}"

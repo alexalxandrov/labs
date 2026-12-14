@@ -1,3 +1,4 @@
+#include <iomanip>
 #include <iostream>
 
 void GetGrid(double& a, double& b, double& h1,
@@ -20,6 +21,7 @@ void GetGrid(double& a, double& b, double& h1,
 
 void PutResult(double sum, int count)
 {
+    std::cout << std::fixed << std::setprecision(6);
     std::cout << "Сумма значений z > 0.1: " << sum << std::endl;
     std::cout << "Количество значений z > 0.1: " << count << std::endl;
 }

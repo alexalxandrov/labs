@@ -1,0 +1,8 @@
+# Build outputs
+2/build/
+2/reports/.build/
+2/reports/validation/
+
+# macOS metadata
+.DS_Store
+**/._*

@@ -21,11 +21,16 @@ void InputParameters(int& n, int& a, int& b)
 void PrintArray(const int k[], int n)
 {
     std::cout << "Массив K:" << std::endl;
+    int columns = 0;
     for (int i = 0; i < n; i++)
     {
         std::cout << "K[" << i << "] = " << k[i] << "  ";
-        if ((i + 1) % 5 == 0)
+        columns = columns + 1;
+        if (columns == 5)
+        {
             std::cout << std::endl;
+            columns = 0;
+        }
     }
     std::cout << std::endl;
 }

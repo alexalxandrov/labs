@@ -16,4 +16,13 @@ g++ -std=c++11 -Wall -Wextra -pedantic Lab7/Part1/main.cpp Lab7/Part1/Calc.cpp L
 g++ -std=c++11 -Wall -Wextra -pedantic Lab7/Part2/main.cpp Lab7/Part2/Calc.cpp Lab7/Part2/InputOutput.cpp -o build/lab7-part2
 g++ -std=c++11 -Wall -Wextra -pedantic Lab8/main.cpp Lab8/Calc.cpp Lab8/InputOutput.cpp -o build/lab8
 g++ -std=c++11 -Wall -Wextra -pedantic Lab9/main.cpp Lab9/ArrayFunctions.cpp Lab9/InputOutput.cpp -o build/lab9
-printf '\nAll variant 15 console projects built successfully.\n'
+if command -v qmake >/dev/null 2>&1; then
+    mkdir -p build/qtcreator
+    cd build/qtcreator
+    qmake ../../Lab1/QtCreator/HelloQtCreator.pro
+    make -j2
+    cd ../..
+else
+    echo "Qt Creator target skipped: install Qt 5 development tools to build it."
+fi
+printf '\nAll available variant 15 projects built successfully.\n'
