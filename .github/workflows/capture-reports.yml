@@ -6,6 +6,7 @@ on:
       - main
       - final-submission
       - submission-final-kartashov-bks2604
+      - real-window-screenshots
     paths:
       - '2/**'
       - '.github/workflows/capture-reports.yml'
