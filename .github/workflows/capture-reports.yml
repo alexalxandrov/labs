@@ -31,9 +31,9 @@ jobs:
       - name: Install capture and report dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y g++ graphviz xvfb xterm xdotool imagemagick fonts-dejavu-core
+          sudo apt-get install -y g++ graphviz xvfb xterm imagemagick fonts-dejavu-core
           python -m pip install --upgrade pip
-          python -m pip install reportlab pypdf pymupdf
+          python -m pip install reportlab pypdf pymupdf pexpect
 
       - name: Compile, run, capture and update reports
         run: python 2/reports/capture_and_update_reports.py
