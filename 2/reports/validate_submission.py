@@ -164,7 +164,7 @@ def check_pdfs():
         if image_count < 3:
             fail(f"в {pdf.name} встроено слишком мало схем/снимков: {image_count}")
         if lab == 7:
-            if "3061.335963" not in normalized or "118" not in normalized or not re.search(r"z\\s*>\\s*0\\.1", normalized):
+            if "3061.335963" not in normalized or "118" not in normalized or not re.search(r"z\s*>\s*0\.1", normalized):
                 fail("в ЛР7 отсутствует правильный результат z > 0.1: сумма 3061.335963, количество 118")
         if lab == 8:
             for expected_value in ["200", "501", "626"]:
