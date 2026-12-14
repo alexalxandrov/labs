@@ -3,6 +3,7 @@ name: Refresh lab screenshots and reports
 on:
   push:
     branches:
+      - main
       - fix-course-requirements
     paths:
       - '2/**'
