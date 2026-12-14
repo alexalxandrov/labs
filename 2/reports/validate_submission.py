@@ -131,7 +131,7 @@ def check_manifest_and_images():
             fail(f"повреждён PNG {image_path.name}: {exc}")
         if record["lab"] in per_lab:
             per_lab[record["lab"]] += 1
-    expected = {1: 3, 3: 3, 4: 15, 5: 1, 6: 10, 7: 5, 8: 5, 9: 6}
+    expected = {1: 3, 3: 3, 4: 15, 5: 1, 6: 14, 7: 5, 8: 5, 9: 6}
     for lab, count in expected.items():
         if per_lab[lab] < count:
             fail(f"для ЛР{lab} мало контрольных результатов: {per_lab[lab]} вместо {count} минимум")
@@ -163,6 +163,9 @@ def check_pdfs():
         image_count = sum(len(page.get_images(full=True)) for page in doc)
         if image_count < 3:
             fail(f"в {pdf.name} встроено слишком мало схем/снимков: {image_count}")
+        if lab == 6:
+            if "0.454649" not in normalized or "0.047040" not in normalized:
+                fail("в ЛР6 не проверены граничные значения x=2 и x=3 средней ветви")
         if lab == 7:
             if "3061.335963" not in normalized or "118" not in normalized or not re.search(r"z\s*>\s*0\.1", normalized):
                 fail("в ЛР7 отсутствует правильный результат z > 0.1: сумма 3061.335963, количество 118")
