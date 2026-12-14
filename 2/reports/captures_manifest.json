@@ -1,0 +1,512 @@
+[
+  {
+    "lab": 1,
+    "program": "2/Lab1",
+    "scenario": "Консольное приложение",
+    "inputs": [],
+    "label": "Lab1 — Консольное приложение",
+    "image": "2/reports/screenshots/actual/2_Lab1_Консольное_приложение_page_1.png"
+  },
+  {
+    "lab": 3,
+    "program": "2/Lab3",
+    "scenario": "Тест 1",
+    "inputs": [
+      "-1.462 0.577"
+    ],
+    "label": "Lab3 — Тест 1",
+    "image": "2/reports/screenshots/actual/2_Lab3_Тест_1_page_1.png"
+  },
+  {
+    "lab": 3,
+    "program": "2/Lab3",
+    "scenario": "Тест 2",
+    "inputs": [
+      "1 0.5"
+    ],
+    "label": "Lab3 — Тест 2",
+    "image": "2/reports/screenshots/actual/2_Lab3_Тест_2_page_1.png"
+  },
+  {
+    "lab": 3,
+    "program": "2/Lab3",
+    "scenario": "Тест 3",
+    "inputs": [
+      "-0.5 1.2"
+    ],
+    "label": "Lab3 — Тест 3",
+    "image": "2/reports/screenshots/actual/2_Lab3_Тест_3_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr1",
+    "scenario": "Тест 1",
+    "inputs": [
+      "-1.462 0.577"
+    ],
+    "label": "Lab4 — pr1 — Тест 1",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr1_Тест_1_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr1",
+    "scenario": "Тест 2",
+    "inputs": [
+      "1 0.5"
+    ],
+    "label": "Lab4 — pr1 — Тест 2",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr1_Тест_2_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr1",
+    "scenario": "Тест 3",
+    "inputs": [
+      "-0.5 1.2"
+    ],
+    "label": "Lab4 — pr1 — Тест 3",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr1_Тест_3_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr2",
+    "scenario": "Тест 1",
+    "inputs": [
+      "-1.462 0.577"
+    ],
+    "label": "Lab4 — pr2 — Тест 1",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr2_Тест_1_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr2",
+    "scenario": "Тест 2",
+    "inputs": [
+      "1 0.5"
+    ],
+    "label": "Lab4 — pr2 — Тест 2",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr2_Тест_2_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr2",
+    "scenario": "Тест 3",
+    "inputs": [
+      "-0.5 1.2"
+    ],
+    "label": "Lab4 — pr2 — Тест 3",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr2_Тест_3_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr3",
+    "scenario": "Тест 1",
+    "inputs": [
+      "-1.462 0.577"
+    ],
+    "label": "Lab4 — pr3 — Тест 1",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr3_Тест_1_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr3",
+    "scenario": "Тест 2",
+    "inputs": [
+      "1 0.5"
+    ],
+    "label": "Lab4 — pr3 — Тест 2",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr3_Тест_2_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr3",
+    "scenario": "Тест 3",
+    "inputs": [
+      "-0.5 1.2"
+    ],
+    "label": "Lab4 — pr3 — Тест 3",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr3_Тест_3_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr4",
+    "scenario": "Тест 1",
+    "inputs": [
+      "-1.462 0.577"
+    ],
+    "label": "Lab4 — pr4 — Тест 1",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr4_Тест_1_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr4",
+    "scenario": "Тест 2",
+    "inputs": [
+      "1 0.5"
+    ],
+    "label": "Lab4 — pr4 — Тест 2",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr4_Тест_2_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr4",
+    "scenario": "Тест 3",
+    "inputs": [
+      "-0.5 1.2"
+    ],
+    "label": "Lab4 — pr4 — Тест 3",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr4_Тест_3_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr5",
+    "scenario": "Тест 1",
+    "inputs": [
+      "-1.462 0.577"
+    ],
+    "label": "Lab4 — pr5 — Тест 1",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr5_Тест_1_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr5",
+    "scenario": "Тест 2",
+    "inputs": [
+      "1 0.5"
+    ],
+    "label": "Lab4 — pr5 — Тест 2",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr5_Тест_2_page_1.png"
+  },
+  {
+    "lab": 4,
+    "program": "2/Lab4/pr5",
+    "scenario": "Тест 3",
+    "inputs": [
+      "-0.5 1.2"
+    ],
+    "label": "Lab4 — pr5 — Тест 3",
+    "image": "2/reports/screenshots/actual/2_Lab4_pr5_Тест_3_page_1.png"
+  },
+  {
+    "lab": 5,
+    "program": "2/Lab5",
+    "scenario": "Три окружности",
+    "inputs": [
+      "6.283185307 12.566370614 18.849555922"
+    ],
+    "label": "Lab5 — Три окружности",
+    "image": "2/reports/screenshots/actual/2_Lab5_Три_окружности_page_1.png"
+  },
+  {
+    "lab": 6,
+    "program": "2/Lab6/Part1_Glasses",
+    "scenario": "Точка в левом квадрате",
+    "inputs": [
+      "-1.5 0"
+    ],
+    "label": "Lab6 — Part1_Glasses — Точка в левом квадрате",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_в_левом_квадрате_page_1.png"
+  },
+  {
+    "lab": 6,
+    "program": "2/Lab6/Part1_Glasses",
+    "scenario": "Точка в правом квадрате",
+    "inputs": [
+      "1.5 0"
+    ],
+    "label": "Lab6 — Part1_Glasses — Точка в правом квадрате",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_в_правом_квадрате_page_1.png"
+  },
+  {
+    "lab": 6,
+    "program": "2/Lab6/Part1_Glasses",
+    "scenario": "Точка на дуге",
+    "inputs": [
+      "0 1"
+    ],
+    "label": "Lab6 — Part1_Glasses — Точка на дуге",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_на_дуге_page_1.png"
+  },
+  {
+    "lab": 6,
+    "program": "2/Lab6/Part1_Glasses",
+    "scenario": "Точка вне области",
+    "inputs": [
+      "0 0"
+    ],
+    "label": "Lab6 — Part1_Glasses — Точка вне области",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part1_Glasses_Точка_вне_области_page_1.png"
+  },
+  {
+    "lab": 6,
+    "program": "2/Lab6/Part2_Function",
+    "scenario": "Ветвь x меньше 2 — метод 1",
+    "inputs": [
+      "1 2 3",
+      "1"
+    ],
+    "label": "Lab6 — Part2_Function — Ветвь x меньше 2 — метод 1",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_меньше_2_метод_1_page_1.png"
+  },
+  {
+    "lab": 6,
+    "program": "2/Lab6/Part2_Function",
+    "scenario": "Ветвь x меньше 2 — метод 2",
+    "inputs": [
+      "1 2 3",
+      "2"
+    ],
+    "label": "Lab6 — Part2_Function — Ветвь x меньше 2 — метод 2",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_меньше_2_метод_2_page_1.png"
+  },
+  {
+    "lab": 6,
+    "program": "2/Lab6/Part2_Function",
+    "scenario": "Средняя ветвь — метод 1",
+    "inputs": [
+      "2.5 2 3",
+      "1"
+    ],
+    "label": "Lab6 — Part2_Function — Средняя ветвь — метод 1",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Средняя_ветвь_метод_1_page_1.png"
+  },
+  {
+    "lab": 6,
+    "program": "2/Lab6/Part2_Function",
+    "scenario": "Средняя ветвь — метод 2",
+    "inputs": [
+      "2.5 2 3",
+      "2"
+    ],
+    "label": "Lab6 — Part2_Function — Средняя ветвь — метод 2",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Средняя_ветвь_метод_2_page_1.png"
+  },
+  {
+    "lab": 6,
+    "program": "2/Lab6/Part2_Function",
+    "scenario": "Ветвь x больше 3 — метод 1",
+    "inputs": [
+      "4.5 2 3",
+      "1"
+    ],
+    "label": "Lab6 — Part2_Function — Ветвь x больше 3 — метод 1",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_больше_3_метод_1_page_1.png"
+  },
+  {
+    "lab": 6,
+    "program": "2/Lab6/Part2_Function",
+    "scenario": "Ветвь x больше 3 — метод 2",
+    "inputs": [
+      "4.5 2 3",
+      "2"
+    ],
+    "label": "Lab6 — Part2_Function — Ветвь x больше 3 — метод 2",
+    "image": "2/reports/screenshots/actual/2_Lab6_Part2_Function_Ветвь_x_больше_3_метод_2_page_1.png"
+  },
+  {
+    "lab": 7,
+    "program": "2/Lab7/Part1",
+    "scenario": "Табуляция варианта 15",
+    "inputs": [
+      "0.1",
+      "1.5",
+      "0.1"
+    ],
+    "label": "Lab7 — Part1 — Табуляция варианта 15",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part1_Табуляция_варианта_15_page_1.png"
+  },
+  {
+    "lab": 7,
+    "program": "2/Lab7/Part2",
+    "scenario": "Двумерная сетка варианта 15",
+    "inputs": [
+      "-2",
+      "5",
+      "0.7",
+      "0",
+      "3",
+      "0.3"
+    ],
+    "label": "Lab7 — Part2 — Двумерная сетка варианта 15",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_1.png"
+  },
+  {
+    "lab": 7,
+    "program": "2/Lab7/Part2",
+    "scenario": "Двумерная сетка варианта 15",
+    "inputs": [
+      "-2",
+      "5",
+      "0.7",
+      "0",
+      "3",
+      "0.3"
+    ],
+    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 2",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_2.png"
+  },
+  {
+    "lab": 7,
+    "program": "2/Lab7/Part2",
+    "scenario": "Двумерная сетка варианта 15",
+    "inputs": [
+      "-2",
+      "5",
+      "0.7",
+      "0",
+      "3",
+      "0.3"
+    ],
+    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 3",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_3.png"
+  },
+  {
+    "lab": 7,
+    "program": "2/Lab7/Part2",
+    "scenario": "Двумерная сетка варианта 15",
+    "inputs": [
+      "-2",
+      "5",
+      "0.7",
+      "0",
+      "3",
+      "0.3"
+    ],
+    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 4",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_4.png"
+  },
+  {
+    "lab": 8,
+    "program": "2/Lab8",
+    "scenario": "Граница n равно 2",
+    "inputs": [
+      "2"
+    ],
+    "label": "Lab8 — Граница n равно 2",
+    "image": "2/reports/screenshots/actual/2_Lab8_Граница_n_равно_2_page_1.png"
+  },
+  {
+    "lab": 8,
+    "program": "2/Lab8",
+    "scenario": "Контроль n равно 200",
+    "inputs": [
+      "200"
+    ],
+    "label": "Lab8 — Контроль n равно 200",
+    "image": "2/reports/screenshots/actual/2_Lab8_Контроль_n_равно_200_page_1.png"
+  },
+  {
+    "lab": 8,
+    "program": "2/Lab8",
+    "scenario": "Граница n равно 501",
+    "inputs": [
+      "501"
+    ],
+    "label": "Lab8 — Граница n равно 501",
+    "image": "2/reports/screenshots/actual/2_Lab8_Граница_n_равно_501_page_1.png"
+  },
+  {
+    "lab": 8,
+    "program": "2/Lab8",
+    "scenario": "Граница n равно 626",
+    "inputs": [
+      "626"
+    ],
+    "label": "Lab8 — Граница n равно 626",
+    "image": "2/reports/screenshots/actual/2_Lab8_Граница_n_равно_626_page_1.png"
+  },
+  {
+    "lab": 8,
+    "program": "2/Lab8",
+    "scenario": "Повторный ввод при n равно 1",
+    "inputs": [
+      "1",
+      "2"
+    ],
+    "label": "Lab8 — Повторный ввод при n равно 1",
+    "image": "2/reports/screenshots/actual/2_Lab8_Повторный_ввод_при_n_равно_1_page_1.png"
+  },
+  {
+    "lab": 9,
+    "program": "2/Lab9",
+    "scenario": "Минимальный массив N равно 1",
+    "inputs": [
+      "1",
+      "-5 5"
+    ],
+    "label": "Lab9 — Минимальный массив N равно 1",
+    "image": "2/reports/screenshots/actual/2_Lab9_Минимальный_массив_N_равно_1_page_1.png"
+  },
+  {
+    "lab": 9,
+    "program": "2/Lab9",
+    "scenario": "Средний массив без седловой точки",
+    "inputs": [
+      "15",
+      "-10 10"
+    ],
+    "label": "Lab9 — Средний массив без седловой точки",
+    "image": "2/reports/screenshots/actual/2_Lab9_Средний_массив_без_седловой_точки_page_1.png"
+  },
+  {
+    "lab": 9,
+    "program": "2/Lab9",
+    "scenario": "Максимальный массив N равно 100",
+    "inputs": [
+      "100",
+      "-100 100"
+    ],
+    "label": "Lab9 — Максимальный массив N равно 100",
+    "image": "2/reports/screenshots/actual/2_Lab9_Максимальный_массив_N_равно_100_page_1.png"
+  },
+  {
+    "lab": 9,
+    "program": "2/Lab9",
+    "scenario": "Одинаковые элементы a равно b",
+    "inputs": [
+      "10",
+      "7 7"
+    ],
+    "label": "Lab9 — Одинаковые элементы a равно b",
+    "image": "2/reports/screenshots/actual/2_Lab9_Одинаковые_элементы_a_равно_b_page_1.png"
+  },
+  {
+    "lab": 9,
+    "program": "2/Lab9",
+    "scenario": "Автоматическая перестановка границ",
+    "inputs": [
+      "10",
+      "10 -10"
+    ],
+    "label": "Lab9 — Автоматическая перестановка границ",
+    "image": "2/reports/screenshots/actual/2_Lab9_Автоматическая_перестановка_границ_page_1.png"
+  },
+  {
+    "lab": 9,
+    "program": "2/Lab9",
+    "scenario": "Повторный ввод при N равно 0",
+    "inputs": [
+      "0",
+      "1",
+      "0 0"
+    ],
+    "label": "Lab9 — Повторный ввод при N равно 0",
+    "image": "2/reports/screenshots/actual/2_Lab9_Повторный_ввод_при_N_равно_0_page_1.png"
+  },
+  {
+    "lab": 1,
+    "program": "CMake build",
+    "scenario": "Сборка проекта CMake и консольных проектов",
+    "inputs": [],
+    "label": "Реальный вывод сборки CMake и g++",
+    "image": "2/reports/screenshots/actual/2_Lab1_CMake_build_page_1.png"
+  },
+  {
+    "lab": 1,
+    "program": "Qt Creator",
+    "scenario": "Графическое приложение Hello Qt",
+    "inputs": [],
+    "label": "Работающее приложение Qt Widgets",
+    "image": "2/reports/screenshots/actual/2_Lab1_Qt_GUI.png"
+  }
+]
