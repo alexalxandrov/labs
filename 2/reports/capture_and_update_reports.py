@@ -188,6 +188,7 @@ def execute_terminal(binary, relative_dir, scenario):
         child.sendline(value)
 
     child.expect_exact("нажмите любую клавишу для завершения программы")
+    child.setecho(False)
     child.sendline("q")
     child.expect(pexpect.EOF, timeout=15)
     child.close()
