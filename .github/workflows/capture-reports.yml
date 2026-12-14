@@ -11,6 +11,10 @@ on:
       - '.gitignore'
   workflow_dispatch:
 
+concurrency:
+  group: final-submission-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -37,6 +41,15 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install reportlab pypdf pymupdf pexpect pillow
 
+      - name: Remove obsolete illustrative screenshots
+        run: |
+          rm -f 2/reports/screenshots/*.png
+          rm -f 2/reports/diagrams/ЛР1_схема.png
+          rm -f 2/reports/diagrams/ЛР1_схема_2.png
+          rm -f 2/reports/diagrams/ЛР3_схема.png
+          rm -f 2/reports/diagrams/ЛР4_схема.png
+          rm -f 2/reports/diagrams/ЛР5_схема.png
+
       - name: Inspect packaged LMS requirements
         run: python 2/reports/inspect_course_archive.py
 
@@ -54,9 +67,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A .gitignore 2/build_all.sh 2/Lab1 2/Lab3 2/Lab4 2/Lab5 2/Lab6 2/Lab7 2/Lab8 2/Lab9
-          git add -A 2/reports/diagrams
-          git add -A 2/reports/screenshots/actual
-          git add -A 2/reports/captures_manifest.json
+          git add -A 2/reports
           git add -A 2/Пакет_для_сдачи_вариант15.zip
           if git diff --cached --quiet; then
             echo "No generated files changed."
