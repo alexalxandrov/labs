@@ -123,8 +123,9 @@ def wait_window(title, process, timeout=120):
         if found.returncode == 0 and found.stdout.strip():
             return found.stdout.strip().splitlines()[-1]
         if process.poll() is not None and attempt >= 30:
+            error = process.stderr.read().decode("utf-8", errors="replace") if process.stderr else ""
             raise RuntimeError(
-                f"Окно {title} не появилось; процесс завершился с кодом {process.returncode}."
+                f"Окно {title} не появилось; код {process.returncode}. {error.strip()}"
             )
         time.sleep(0.1)
     raise RuntimeError(f"Не найдено окно {title}; код процесса: {process.poll()}.")
@@ -153,7 +154,7 @@ def capture_text_window(title, text, output_stem):
             "cat", str(text_file),
         ]
         process = subprocess.Popen(
-            command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+            command, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE
         )
         window_id = wait_window(window_title, process)
         time.sleep(0.4)
