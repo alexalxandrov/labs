@@ -25,6 +25,7 @@ from create_final_reports import (
 )
 
 LABS = [1, 3, 4, 5, 6, 7, 8, 9]
+DOCX_PACKAGE = LAB_ROOT / "Отчеты_DOCX_вариант15.zip"
 STUDENT = "Матвеев Олег Игоревич"
 GROUP = "БКС-2604"
 TEACHER = "Карташов Дмитрий Александрович"
@@ -352,6 +353,12 @@ def create_docx_reports():
     with zipfile.ZipFile(PACKAGE, "a", compression=zipfile.ZIP_DEFLATED) as archive:
         for lab_number, output in zip(LABS, outputs):
             archive.write(output, arcname=f"Отчёты/Отчет_ЛР{lab_number}.docx")
+
+    if DOCX_PACKAGE.exists():
+        DOCX_PACKAGE.unlink()
+    with zipfile.ZipFile(DOCX_PACKAGE, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for lab_number, output in zip(LABS, outputs):
+            archive.write(output, arcname=f"Отчет_ЛР{lab_number}.docx")
 
     print("Созданы восемь редактируемых DOCX-копий отчётов.")
     for output in outputs:
