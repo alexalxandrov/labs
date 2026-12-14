@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - final-submission
+      - submission-final-kartashov-bks2604
     paths:
       - '2/**'
       - '.github/workflows/capture-reports.yml'
