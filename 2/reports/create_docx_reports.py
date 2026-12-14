@@ -157,7 +157,7 @@ def create_styles(doc):
         code_style = doc.styles["CodeListing"]
     code_style.font.name = "Courier New"
     code_style._element.rPr.rFonts.set(qn("w:eastAsia"), "Courier New")
-    code_style.font.size = Pt(8)
+    code_style.font.size = Pt(9)
     code_style.paragraph_format.line_spacing = 1.0
     code_style.paragraph_format.space_after = Pt(0)
     code_style.paragraph_format.left_indent = Cm(0.2)
@@ -219,9 +219,11 @@ def add_cover(doc, lab_number, content):
 
 
 def add_diagrams(doc, lab_number):
+    doc.add_page_break()
     add_heading(doc, "4. Схемы алгоритмов проекта", 1)
     for index, (relative_path, caption) in enumerate(DIAGRAMS[lab_number], start=1):
-        doc.add_page_break()
+        if index > 1:
+            doc.add_page_break()
         add_picture_fit(doc, ROOT / relative_path, max_width_cm=16.0, max_height_cm=21.0)
         add_caption(doc, caption)
 
@@ -230,12 +232,13 @@ def add_code_appendix(doc, lab_number):
     doc.add_page_break()
     add_heading(doc, "5. Программный код проекта", 1)
     add_body(doc, "Ниже приведены исходные файлы проекта.")
-    for relative in SOURCE_FILES[lab_number]:
+    for index, relative in enumerate(SOURCE_FILES[lab_number], start=1):
         path = ROOT / relative
         if not path.exists():
             raise FileNotFoundError(f"Не найден исходный файл: {relative}")
         source = path.read_text(encoding="utf-8")
-        doc.add_page_break()
+        if index > 1:
+            doc.add_page_break()
         add_heading(doc, "Листинг — " + relative, 2)
         paragraph = doc.add_paragraph(style="CodeListing")
         paragraph.paragraph_format.keep_together = False
@@ -252,19 +255,25 @@ def add_results(doc, lab_number, manifest):
         doc,
         "На рисунках приведены результаты запуска программ с указанными входными данными.",
     )
-    for record in records:
-        doc.add_page_break()
+    for index, record in enumerate(records, start=1):
+        if index > 1:
+            doc.add_page_break()
         add_heading(doc, record["label"], 2)
         if record.get("inputs"):
             values = " ; ".join(record["inputs"])
             paragraph = doc.add_paragraph()
-            paragraph.paragraph_format.space_after = Pt(5)
-            set_font(paragraph.add_run("Введённые значения: " + values), size=10)
+            paragraph.paragraph_format.space_after = Pt(4)
+            set_font(paragraph.add_run("Введённые значения: " + values), size=9)
         desktop_image = record.get("desktop_image")
         if not desktop_image:
             raise RuntimeError(f"Для снимка {record['label']} нет снимка рабочего стола.")
-        add_picture_fit(doc, ROOT / desktop_image, max_width_cm=16.0, max_height_cm=12.0)
+        add_picture_fit(doc, ROOT / desktop_image, max_width_cm=16.0, max_height_cm=9.0)
         add_caption(doc, "Рабочий стол с открытым окном программы.")
+        window_image = record.get("image")
+        if not window_image:
+            raise RuntimeError(f"Для снимка {record['label']} нет изображения окна.")
+        add_picture_fit(doc, ROOT / window_image, max_width_cm=16.0, max_height_cm=9.0)
+        add_caption(doc, "Окно программы с результатом выполнения.")
 
 
 def make_report(lab_number, content, manifest):
