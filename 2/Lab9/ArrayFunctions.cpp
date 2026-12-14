@@ -42,14 +42,12 @@ void AnalyzeArray(const int k[], int n)
     if (saddleCount == 0)
     {
         int best = 0;
-        long long bestDeviation =
-            std::abs(static_cast<long long>(k[0]) - leftMax[0]) +
-            std::abs(static_cast<long long>(k[0]) - rightMin[0]);
+        int bestDeviation =
+            std::abs(k[0] - leftMax[0]) + std::abs(k[0] - rightMin[0]);
         for (int i = 1; i < n; i++)
         {
-            long long deviation =
-                std::abs(static_cast<long long>(k[i]) - leftMax[i]) +
-                std::abs(static_cast<long long>(k[i]) - rightMin[i]);
+            int deviation =
+                std::abs(k[i] - leftMax[i]) + std::abs(k[i] - rightMin[i]);
             if (deviation < bestDeviation)
             {
                 bestDeviation = deviation;

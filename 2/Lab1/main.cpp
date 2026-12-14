@@ -29,7 +29,7 @@ int main()
 #else
     std::cout << "Стандарт C++: " << __cplusplus << std::endl;
 #endif
-    std::cout << "Студент: Матвеев Олег Игоревич, группа БКС2601-04, вариант 15" << std::endl;
+    std::cout << "Студент: Матвеев Олег Игоревич, группа БКС-2604, вариант 15" << std::endl;
 #ifdef win32
     system("pause");
 #else

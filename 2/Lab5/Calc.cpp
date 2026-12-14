@@ -1,7 +1,7 @@
 #include <cmath>
 double CircleArea(double length)
 {
-    const double pi = std::acos(-1.0);
+    const double pi = 3.141592653589793;
     const double radius = length / (2.0 * pi);
     return pi * radius * radius;
 }

@@ -8,7 +8,7 @@ digraph LR8 {
   retry [shape=parallelogram, label="Повторный ввод n"];
   b [shape=box, label="i = 0; power = 1"];
   c [shape=parallelogram, label="Вывод итерации 0: 5⁰ = 1"];
-  d [shape=diamond, fillcolor="#fff7e6", label="power·5 < n\nи i < 100?"];
+  d [shape=diamond, fillcolor="#fff7e6", label="power·5 < n?"];
   e [shape=box, label="power = power·5\ni = i + 1"];
   f [shape=parallelogram, label="Вывод номера итерации\nи значения power"];
   g [shape=parallelogram, label="Вывод наибольшего i"];
