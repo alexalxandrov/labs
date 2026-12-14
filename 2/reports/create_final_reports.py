@@ -619,8 +619,8 @@ def create_submission_zip():
         PACKAGE.unlink()
     readme = (
         "ПАКЕТ ЛАБОРАТОРНЫХ РАБОТ — ВАРИАНТ 15\n\n"
-        "В архив включены восемь итоговых PDF, исходные файлы программ, блок-схемы "
-        "и снимки контрольных запусков.\n"
+        "В архив включены восемь итоговых PDF и редактируемые DOCX-копии, исходные файлы "
+        "программ, блок-схемы и снимки контрольных запусков.\n"
     )
     with zipfile.ZipFile(PACKAGE, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         archive.writestr("ПЕРЕД_СДАЧЕЙ.txt", readme)
