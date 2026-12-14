@@ -384,6 +384,28 @@ def add_picture(story, path, caption, styles):
     story.append(Paragraph(escape(caption), styles["caption"]))
 
 
+def contains_cpp_comment(source):
+    state = "code"
+    index = 0
+    while index < len(source):
+        char = source[index]
+        next_char = source[index + 1] if index + 1 < len(source) else ""
+        if state == "code":
+            if char == '"' :
+                state = "string"
+            elif char == "'":
+                state = "character"
+            elif char == "/" and next_char in ("/", "*"):
+                return True
+        elif state in ("string", "character"):
+            if char == "\\":
+                index += 1
+            elif (state == "string" and char == '"') or (state == "character" and char == "'"):
+                state = "code"
+        index += 1
+    return False
+
+
 def add_code_appendix(story, lab_number, styles):
     story.append(PageBreak())
     story.append(Paragraph("5. Программный код проекта", styles["h1"]))
