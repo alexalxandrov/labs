@@ -389,7 +389,7 @@ def add_code_appendix(story, lab_number, styles):
         if not file_path.exists():
             raise FileNotFoundError(f"Не найден исходный файл: {relative}")
         source = file_path.read_text(encoding="utf-8")
-        if re.search(r"(^|\\s)//|/\\*", source):
+        if re.search(r"(^|\s)//|/\*", source):
             raise RuntimeError(f"В исходнике обнаружен комментарий, проверьте файл: {relative}")
         story.append(PageBreak())
         story.append(Paragraph(escape("Листинг — " + relative), styles["h2"]))
