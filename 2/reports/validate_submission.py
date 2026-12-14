@@ -92,11 +92,12 @@ def check_source_code():
         fail("группа в консольном приложении ЛР1 не совпадает с титульным листом")
 
     array_code = (LAB_ROOT / "Lab9" / "ArrayFunctions.cpp").read_text(encoding="utf-8")
+    array_io = (LAB_ROOT / "Lab9" / "InputOutput.cpp").read_text(encoding="utf-8")
     fill_start = array_code.find("void FillArray")
     analyze_start = array_code.find("void AnalyzeArray")
     fill = array_code[fill_start:analyze_start]
-    if "std::rand()" not in fill or "RAND_MAX" not in fill or "%" in fill:
-        fail("генератор ЛР9 должен использовать rand()/RAND_MAX без операции остатка")
+    if "std::rand()" not in fill or "RAND_MAX" not in fill or "%" in array_code + array_io:
+        fail("ЛР9 должен формировать и печатать массив без операции остатка %")
 
     regular_loop = (LAB_ROOT / "Lab7" / "Part1" / "Calc.cpp").read_text(encoding="utf-8")
     if "return x + 1.0 / x;" not in regular_loop:
@@ -181,19 +182,31 @@ def check_pdfs():
         preview_dir = REPORTS / "validation-previews"
         preview_dir.mkdir(parents=True, exist_ok=True)
         preview_pages = {0: "cover"}
-        section_targets = {
-            "схемы алгоритмов": "diagrams",
-            "программный код проекта": "code",
-            "результаты выполнения проекта": "results",
-            "заключение": "conclusion",
-        }
-        found_sections = set()
-        for page_index, page in enumerate(doc):
-            page_text = page.get_text().lower()
-            for marker, label in section_targets.items():
-                if marker in page_text and label not in found_sections:
-                    preview_pages[page_index] = label
-                    found_sections.add(label)
+        pages_text = [page.get_text().lower() for page in doc]
+        pages_images = [len(page.get_images(full=True)) for page in doc]
+
+        def find_following_image(start_index):
+            for candidate in range(start_index + 1, len(doc)):
+                if pages_images[candidate] > 0:
+                    return candidate
+            return None
+
+        for page_index, page_text in enumerate(pages_text):
+            if "схемы алгоритмов проекта" in page_text:
+                candidate = find_following_image(page_index)
+                if candidate is not None:
+                    preview_pages[candidate] = "diagram_image"
+            if "программный код проекта" in page_text:
+                for candidate in range(page_index + 1, len(doc)):
+                    if "#include" in pages_text[candidate] or "int main" in pages_text[candidate]:
+                        preview_pages[candidate] = "first_code_listing"
+                        break
+            if "результаты выполнения проекта" in page_text:
+                candidate = find_following_image(page_index)
+                if candidate is not None:
+                    preview_pages[candidate] = "first_actual_output"
+
+        preview_pages[len(doc) - 1] = "conclusion"
         for page_index, label in preview_pages.items():
             page = doc[page_index]
             pixmap = page.get_pixmap(matrix=fitz.Matrix(1.2, 1.2), alpha=False)
