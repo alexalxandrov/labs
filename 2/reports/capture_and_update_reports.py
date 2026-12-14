@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-import atexit
+import hashlib
+import math
+import shlex
 import json
 import os
 import re
@@ -16,7 +18,7 @@ REPORTS = LAB_ROOT / "reports"
 CAPTURE_DIR = REPORTS / "screenshots" / "actual"
 BUILD_DIR = REPORTS / ".build"
 MANIFEST = REPORTS / "captures_manifest.json"
-CAPTURE_TERMINAL = None
+DESKTOP_PROCESSES = []
 
 SCENARIOS = {
     "2/Lab1": [
@@ -106,7 +108,7 @@ def ensure_x_session():
     os.execvp(
         wrapper,
         [
-            wrapper, "-a", "-s", "-screen 0 1920x1080x24 -ac -nolisten tcp",
+            wrapper, "-a", "-s", "-screen 0 1440x900x24 -ac -nolisten tcp",
             sys.executable, str(Path(__file__).resolve()), "--inside-xvfb",
         ],
     )
@@ -136,130 +138,186 @@ def wait_window(title, process, timeout=120):
     raise RuntimeError(f"Не найдено окно {title}; код процесса: {process.poll()}.")
 
 
-def shot(window_id, path):
-    run(["import", "-window", window_id, str(path)], stdout=subprocess.DEVNULL)
-    if not path.exists() or path.stat().st_size < 5000:
-        raise RuntimeError(f"Не создан снимок окна: {path}")
+def start_desktop():
+    run(["xsetroot", "-solid", "#283747"])
+    environment = os.environ.copy()
+    environment["LANG"] = "C.UTF-8"
+    environment["LC_ALL"] = "C.UTF-8"
+
+    window_manager = subprocess.Popen(
+        ["openbox", "--sm-disable"],
+        env=environment,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+    )
+    DESKTOP_PROCESSES.append(window_manager)
+    time.sleep(1.0)
+    if window_manager.poll() is not None:
+        message = window_manager.stderr.read().decode("utf-8", errors="replace")
+        raise RuntimeError("Не удалось запустить оконный менеджер Openbox: " + message)
+
+    panel = subprocess.Popen(
+        ["tint2"],
+        env=environment,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+    )
+    DESKTOP_PROCESSES.append(panel)
+    time.sleep(1.0)
+    if panel.poll() is not None:
+        message = panel.stderr.read().decode("utf-8", errors="replace")
+        raise RuntimeError("Не удалось запустить панель рабочего стола tint2: " + message)
 
 
-def start_capture_terminal():
-    global CAPTURE_TERMINAL
-    if CAPTURE_TERMINAL is not None:
-        return CAPTURE_TERMINAL
+def close_desktop():
+    for process in reversed(DESKTOP_PROCESSES):
+        if process.poll() is None:
+            process.terminate()
+            try:
+                process.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=3)
+    DESKTOP_PROCESSES.clear()
 
-    fifo = BUILD_DIR / "capture_terminal.fifo"
-    if fifo.exists():
-        fifo.unlink()
-    os.mkfifo(fifo)
 
-    title = "CAPTURE_TERMINAL"
-    command = [
-        "xterm", "-T", title, "-geometry", "80x12", "-sl", "300",
-        "-fa", "DejaVu Sans Mono", "-fs", "16", "-hold", "-e",
-        "cat", str(fifo),
+def start_program_window(title, command, log_path):
+    if log_path.exists():
+        log_path.unlink()
+
+    environment = os.environ.copy()
+    environment["LANG"] = "C.UTF-8"
+    environment["LC_ALL"] = "C.UTF-8"
+
+    terminal_command = [
+        "xterm", "-T", title, "-geometry", "112x30+90+55",
+        "-sb", "-sl", "2000", "-fa", "DejaVu Sans Mono", "-fs", "13",
+        "-bg", "#17212b", "-fg", "#e7edf3",
+        "-e", "script", "-q", "-f", "-e", "-c", command, str(log_path),
     ]
     process = subprocess.Popen(
-        command, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE
+        terminal_command,
+        env=environment,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
     )
-    try:
-        window_id = wait_window(title, process)
-        writer = open(fifo, "w", encoding="utf-8", buffering=1)
-    except Exception:
-        process.terminate()
-        process.wait(timeout=3)
-        if fifo.exists():
-            fifo.unlink()
-        raise
-
-    CAPTURE_TERMINAL = {
-        "process": process,
-        "window_id": window_id,
-        "writer": writer,
-        "fifo": fifo,
-    }
-    return CAPTURE_TERMINAL
+    window_id = wait_window(title, process)
+    run(["xdotool", "windowactivate", "--sync", window_id])
+    run(["xdotool", "windowraise", window_id])
+    time.sleep(0.35)
+    return process, window_id
 
 
-def close_capture_terminal():
-    global CAPTURE_TERMINAL
-    if CAPTURE_TERMINAL is None:
-        return
+def wait_for_log_text(log_path, text, start_at=0, timeout=30):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if log_path.exists():
+            current = log_path.read_text(encoding="utf-8", errors="replace")
+            position = current.find(text, start_at)
+            if position >= 0:
+                return position + len(text)
+        time.sleep(0.1)
 
-    process = CAPTURE_TERMINAL["process"]
-    writer = CAPTURE_TERMINAL["writer"]
-    fifo = CAPTURE_TERMINAL["fifo"]
-
-    try:
-        writer.close()
-    except Exception:
-        pass
-
-    if process.poll() is None:
-        process.terminate()
-        try:
-            process.wait(timeout=3)
-        except subprocess.TimeoutExpired:
-            process.kill()
-            process.wait(timeout=3)
-
-    if fifo.exists():
-        fifo.unlink()
-    CAPTURE_TERMINAL = None
+    tail = ""
+    if log_path.exists():
+        tail = log_path.read_text(encoding="utf-8", errors="replace")[-900:]
+    raise RuntimeError(
+        f"В окне программы не появился текст «{text}». Последний вывод: {tail}"
+    )
 
 
-def capture_text_window(title, text, output_stem):
-    lines = text.splitlines() or ["(пустой вывод)"]
-    page_size = 9
+def type_into_window(window_id, value):
+    run(["xdotool", "windowactivate", "--sync", window_id])
+    run(["xdotool", "type", "--clearmodifiers", "--delay", "20", value])
+    run(["xdotool", "key", "Return"])
+
+
+def capture_desktop_pages(window_id, log_path, output_stem, terminal_rows=30):
+    from PIL import Image
+
+    log_text = log_path.read_text(encoding="utf-8", errors="replace")
+    line_count = max(1, len(log_text.splitlines()))
+    page_count = min(16, max(1, math.ceil(line_count / (terminal_rows - 3)) + 1))
+
+    bottom_first = []
+    seen = set()
+    for page in range(page_count):
+        run(["xdotool", "windowactivate", "--sync", window_id])
+        time.sleep(0.25)
+
+        temporary = BUILD_DIR / f"{output_stem}_desktop_{page + 1}.png"
+        run(["import", "-window", "root", str(temporary)], stdout=subprocess.DEVNULL)
+        if not temporary.exists() or temporary.stat().st_size < 20000:
+            raise RuntimeError(f"Не создан снимок рабочего стола: {temporary}")
+
+        with Image.open(temporary) as picture:
+            if picture.width < 1280 or picture.height < 720:
+                raise RuntimeError(
+                    f"Снимок не содержит полноценный рабочий стол: {picture.size}"
+                )
+
+        digest = hashlib.sha256(temporary.read_bytes()).hexdigest()
+        if digest in seen:
+            temporary.unlink()
+            break
+        seen.add(digest)
+        bottom_first.append(temporary)
+
+        if page + 1 < page_count:
+            run(["xdotool", "key", "--clearmodifiers", "shift+Prior"])
+            time.sleep(0.25)
+
     images = []
-    terminal = start_capture_terminal()
-
-    for page, offset in enumerate(range(0, len(lines), page_size), start=1):
-        shown_lines = [title] + lines[offset:offset + page_size]
-        screen_text = "\x1b[2J\x1b[H\x1b[?25l" + "\n".join(shown_lines) + "\n"
-        terminal["writer"].write(screen_text)
-        terminal["writer"].flush()
-        time.sleep(0.35)
-
+    for page, temporary in enumerate(reversed(bottom_first), start=1):
         image_path = CAPTURE_DIR / f"{output_stem}_page_{page}.png"
-        shot(terminal["window_id"], image_path)
+        temporary.replace(image_path)
         images.append(image_path)
 
+    if not images:
+        raise RuntimeError(f"Не удалось снять окно программы: {output_stem}")
     return images
 
 
 def execute_terminal(binary, relative_dir, scenario):
-    import io
-    import pexpect
-
-    child = pexpect.spawn(
-        str(binary),
-        encoding="utf-8",
-        codec_errors="replace",
-        timeout=120,
-        dimensions=(42, 145),
-    )
-    captured = io.StringIO()
-    child.logfile_read = captured
-
-    for value in scenario["inputs"]:
-        child.expect_exact(":")
-        child.sendline(value)
-
-    child.expect_exact("нажмите любую клавишу для завершения программы")
-    child.setecho(False)
-    child.sendline("q")
-    child.expect(pexpect.EOF, timeout=15)
-    child.close()
-
-    output = captured.getvalue()
-    if not output.strip():
-        raise RuntimeError(f"Программа не выдала консольный вывод: {relative_dir}")
-
     label = relative_dir.replace("2/", "").replace("/", " — ")
     label += " — " + scenario["name"]
     stem = safe_name(relative_dir.replace("/", "_") + "_" + scenario["name"])
-    images = capture_text_window(label, output, stem)
-    return images
+    log_path = BUILD_DIR / f"{stem}.log"
+
+    process, window_id = start_program_window(
+        label, shlex.quote(str(binary)), log_path
+    )
+    try:
+        offset = 0
+        for value in scenario["inputs"]:
+            offset = wait_for_log_text(log_path, ":", offset, timeout=30)
+            type_into_window(window_id, value)
+
+        wait_for_log_text(
+            log_path,
+            "нажмите любую клавишу для завершения программы",
+            offset,
+            timeout=45,
+        )
+
+        images = capture_desktop_pages(window_id, log_path, stem)
+
+        type_into_window(window_id, "q")
+        process.wait(timeout=15)
+        if process.returncode != 0:
+            raise RuntimeError(
+                f"Программа {relative_dir} завершилась с кодом {process.returncode}"
+            )
+        return images
+    except Exception:
+        if process.poll() is None:
+            process.terminate()
+            try:
+                process.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=3)
+        raise
 
 
 def build_all(root):
@@ -274,26 +332,39 @@ def build_all(root):
 
 
 def capture_qt(root):
+    from PIL import Image
+
     binary = root / "2" / "build" / "qtcreator" / "HelloQtCreator"
     if not binary.exists():
         raise RuntimeError(f"Qt Creator target was not built: {binary}")
-    env = os.environ.copy()
-    env["LANG"] = "C.UTF-8"
-    env["LC_ALL"] = "C.UTF-8"
+
+    environment = os.environ.copy()
+    environment["LANG"] = "C.UTF-8"
+    environment["LC_ALL"] = "C.UTF-8"
     process = subprocess.Popen(
-        [str(binary)], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+        [str(binary)],
+        env=environment,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
     )
-    window_id = wait_window("LAB1_HELLO_QT", process)
-    time.sleep(1.0)
-    image_path = CAPTURE_DIR / "2_Lab1_Qt_GUI.png"
-    shot(window_id, image_path)
-    process.terminate()
     try:
-        process.wait(timeout=4)
-    except subprocess.TimeoutExpired:
-        process.kill()
-        process.wait(timeout=3)
-    return image_path
+        window_id = wait_window("LAB1_HELLO_QT", process)
+        run(["xdotool", "windowactivate", "--sync", window_id])
+        time.sleep(1.0)
+        image_path = CAPTURE_DIR / "2_Lab1_Qt_GUI.png"
+        run(["import", "-window", "root", str(image_path)], stdout=subprocess.DEVNULL)
+        with Image.open(image_path) as picture:
+            if picture.width < 1280 or picture.height < 720:
+                raise RuntimeError("Снимок Qt не содержит полноценный рабочий стол.")
+        return image_path
+    finally:
+        if process.poll() is None:
+            process.terminate()
+            try:
+                process.wait(timeout=4)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=3)
 
 
 def render_diagrams(root):
@@ -302,7 +373,11 @@ def render_diagrams(root):
 
 def main():
     ensure_x_session()
-    for command in ("g++", "cmake", "make", "qmake", "xterm", "xdotool", "import", "dot"):
+    required_commands = (
+        "g++", "cmake", "make", "qmake", "xterm", "xdotool",
+        "import", "dot", "openbox", "tint2", "xsetroot", "script",
+    )
+    for command in required_commands:
         if not shutil.which(command):
             raise RuntimeError("Не найдена обязательная программа: " + command)
 
@@ -311,20 +386,22 @@ def main():
     for old in CAPTURE_DIR.glob("*.png"):
         old.unlink()
 
+    start_desktop()
     render_diagrams(ROOT)
 
     build_log = build_all(ROOT)
-    build_images = capture_text_window(
-        "CMake и сборка всех проектов", build_log, "2_Lab1_CMake_build"
-    )
-    qt_image = capture_qt(ROOT)
+    (BUILD_DIR / "build.log").write_text(build_log, encoding="utf-8")
+    print(build_log)
 
+    qt_image = capture_qt(ROOT)
     manifest = []
+
     for relative_dir, scenarios in SCENARIOS.items():
         binary = ROOT / BINARIES[relative_dir]
         if not binary.exists():
             raise RuntimeError(f"Не найдена собранная программа: {binary}")
-        lab_number = int(re.search(r"Lab(\d+)", relative_dir).group(1))
+        lab_number = int(re.search(r"Lab(\\d+)", relative_dir).group(1))
+
         for scenario in scenarios:
             images = execute_terminal(binary, relative_dir, scenario)
             for index, image_path in enumerate(images):
@@ -339,6 +416,7 @@ def main():
                         "scenario": scenario["name"],
                         "inputs": scenario["inputs"],
                         "label": label,
+                        "capture_mode": "full-desktop",
                         "image": image_path.relative_to(ROOT).as_posix(),
                     }
                 )
@@ -346,20 +424,11 @@ def main():
     manifest.append(
         {
             "lab": 1,
-            "program": "CMake build",
-            "scenario": "Сборка проекта CMake и консольных проектов",
-            "inputs": [],
-            "label": "Реальный вывод сборки CMake и g++",
-            "image": build_images[0].relative_to(ROOT).as_posix(),
-        }
-    )
-    manifest.append(
-        {
-            "lab": 1,
             "program": "Qt Creator",
             "scenario": "Графическое приложение Hello Qt",
             "inputs": [],
-            "label": "Работающее приложение Qt Widgets",
+            "label": "Окно приложения Qt Widgets на рабочем столе",
+            "capture_mode": "full-desktop",
             "image": qt_image.relative_to(ROOT).as_posix(),
         }
     )
@@ -370,17 +439,18 @@ def main():
     )
 
     screenshot_count = len(list(CAPTURE_DIR.glob("*.png")))
-    expected_minimum = sum(len(items) for items in SCENARIOS.values()) + 2
+    expected_minimum = sum(len(items) for items in SCENARIOS.values()) + 1
     if screenshot_count < expected_minimum:
         raise RuntimeError(
             f"Создано только {screenshot_count} снимков; ожидалось не менее {expected_minimum}."
         )
 
-    print(f"Собраны все консольные проекты и Qt Widgets.")
-    print(f"Создано снимков фактического вывода: {screenshot_count}")
+    print("Все программы собраны и запущены в окнах терминала.")
+    print(f"Создано снимков полного рабочего стола: {screenshot_count}")
     print(f"Манифест: {MANIFEST.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
-    atexit.register(close_capture_terminal)
+    import atexit
+    atexit.register(close_desktop)
     main()
