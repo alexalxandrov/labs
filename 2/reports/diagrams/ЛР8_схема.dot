@@ -1,15 +1,28 @@
-digraph G {
-    graph [rankdir=TB, splines=ortho, nodesep=0.30, ranksep=0.40, pad=0.18, bgcolor="white", dpi=160];
-    node [fontname="DejaVu Sans", fontsize=10, color="#18324b", penwidth=1.4, style="filled", fillcolor="#eef4f8", margin="0.16,0.10"];
-    edge [fontname="DejaVu Sans", fontsize=9, color="#18324b", penwidth=1.2, arrowsize=0.7];
-    start [label="Начало",shape=oval,fillcolor="#eaf2f8"];
-    input [label="Ввод n > 1",shape=parallelogram,fillcolor="#eaf6ee"];
-    init [label="i = 0; power = 1",shape=box];
-    cond [label="power · 5 < n?",shape=diamond,fillcolor="#fff7df"];
-    step [label="power *= 5; i++",shape=box];
-    output [label="Вывод i",shape=parallelogram,fillcolor="#eaf6ee"];
-    end [label="Конец",shape=oval,fillcolor="#eaf2f8"];
-    start -> input [arrowhead=none]; input -> init [arrowhead=none]; init -> cond [arrowhead=none];
-    cond -> step [label="да"]; step -> cond;
-    cond -> output [label="нет"]; output -> end [arrowhead=none];
+digraph LR8 {
+  graph [rankdir=TB, splines=ortho, nodesep=0.42, ranksep=0.48, pad=0.28, bgcolor="white", fontname="Arial", labelloc=t, fontsize=18, label="ЛР 8. Итеративный поиск наибольшей степени пятёрки"];
+  node [fontname="Arial", fontsize=12, color="#202020", penwidth=1.25, style="filled", fillcolor="white", margin="0.18,0.10"];
+  edge [color="#202020", penwidth=1.1, arrowhead=none, fontname="Arial", fontsize=11];
+  s [shape=oval, fillcolor="#eef4ee", label="Начало"];
+  a [shape=parallelogram, label="Ввод целого n"];
+  check [shape=diamond, fillcolor="#fff7e6", label="n > 1?"];
+  retry [shape=parallelogram, label="Повторный ввод n"];
+  b [shape=box, label="i = 0; power = 1"];
+  c [shape=parallelogram, label="Вывод итерации 0: 5⁰ = 1"];
+  d [shape=diamond, fillcolor="#fff7e6", label="power·5 < n\nи i < 100?"];
+  e [shape=box, label="power = power·5\ni = i + 1"];
+  f [shape=parallelogram, label="Вывод номера итерации\nи значения power"];
+  g [shape=parallelogram, label="Вывод наибольшего i"];
+  h [shape=oval, fillcolor="#eef4ee", label="Конец"];
+  s -> a;
+  a -> check;
+  check -> b [label="Да", arrowhead=normal];
+  check -> retry [label="Нет", arrowhead=normal];
+  retry -> check [label="Повтор", arrowhead=normal];
+  b -> c;
+  c -> d;
+  d -> e [label="Да", arrowhead=normal];
+  d -> g [label="Нет", arrowhead=normal];
+  e -> f;
+  f -> d [label="Повтор", arrowhead=normal];
+  g -> h;
 }
