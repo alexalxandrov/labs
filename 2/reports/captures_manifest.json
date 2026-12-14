@@ -373,6 +373,18 @@
   },
   {
     "lab": 7,
+    "program": "2/Lab7/Part1",
+    "scenario": "Табуляция варианта 15",
+    "inputs": [
+      "0.1",
+      "1.5",
+      "0.1"
+    ],
+    "label": "Lab7 — Part1 — Табуляция варианта 15 — продолжение 3",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part1_Табуляция_варианта_15_page_3.png"
+  },
+  {
+    "lab": 7,
     "program": "2/Lab7/Part2",
     "scenario": "Двумерная сетка варианта 15",
     "inputs": [
@@ -477,6 +489,126 @@
     "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_7.png"
   },
   {
+    "lab": 7,
+    "program": "2/Lab7/Part2",
+    "scenario": "Двумерная сетка варианта 15",
+    "inputs": [
+      "-2",
+      "5",
+      "0.7",
+      "0",
+      "3",
+      "0.3"
+    ],
+    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 8",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_8.png"
+  },
+  {
+    "lab": 7,
+    "program": "2/Lab7/Part2",
+    "scenario": "Двумерная сетка варианта 15",
+    "inputs": [
+      "-2",
+      "5",
+      "0.7",
+      "0",
+      "3",
+      "0.3"
+    ],
+    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 9",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_9.png"
+  },
+  {
+    "lab": 7,
+    "program": "2/Lab7/Part2",
+    "scenario": "Двумерная сетка варианта 15",
+    "inputs": [
+      "-2",
+      "5",
+      "0.7",
+      "0",
+      "3",
+      "0.3"
+    ],
+    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 10",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_10.png"
+  },
+  {
+    "lab": 7,
+    "program": "2/Lab7/Part2",
+    "scenario": "Двумерная сетка варианта 15",
+    "inputs": [
+      "-2",
+      "5",
+      "0.7",
+      "0",
+      "3",
+      "0.3"
+    ],
+    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 11",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_11.png"
+  },
+  {
+    "lab": 7,
+    "program": "2/Lab7/Part2",
+    "scenario": "Двумерная сетка варианта 15",
+    "inputs": [
+      "-2",
+      "5",
+      "0.7",
+      "0",
+      "3",
+      "0.3"
+    ],
+    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 12",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_12.png"
+  },
+  {
+    "lab": 7,
+    "program": "2/Lab7/Part2",
+    "scenario": "Двумерная сетка варианта 15",
+    "inputs": [
+      "-2",
+      "5",
+      "0.7",
+      "0",
+      "3",
+      "0.3"
+    ],
+    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 13",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_13.png"
+  },
+  {
+    "lab": 7,
+    "program": "2/Lab7/Part2",
+    "scenario": "Двумерная сетка варианта 15",
+    "inputs": [
+      "-2",
+      "5",
+      "0.7",
+      "0",
+      "3",
+      "0.3"
+    ],
+    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 14",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_14.png"
+  },
+  {
+    "lab": 7,
+    "program": "2/Lab7/Part2",
+    "scenario": "Двумерная сетка варианта 15",
+    "inputs": [
+      "-2",
+      "5",
+      "0.7",
+      "0",
+      "3",
+      "0.3"
+    ],
+    "label": "Lab7 — Part2 — Двумерная сетка варианта 15 — продолжение 15",
+    "image": "2/reports/screenshots/actual/2_Lab7_Part2_Двумерная_сетка_варианта_15_page_15.png"
+  },
+  {
     "lab": 8,
     "program": "2/Lab8",
     "scenario": "Граница n равно 2",
@@ -552,6 +684,17 @@
   {
     "lab": 9,
     "program": "2/Lab9",
+    "scenario": "Средний массив без седловой точки",
+    "inputs": [
+      "15",
+      "-10 10"
+    ],
+    "label": "Lab9 — Средний массив без седловой точки — продолжение 2",
+    "image": "2/reports/screenshots/actual/2_Lab9_Средний_массив_без_седловой_точки_page_2.png"
+  },
+  {
+    "lab": 9,
+    "program": "2/Lab9",
     "scenario": "Максимальный массив N равно 100",
     "inputs": [
       "100",
@@ -574,6 +717,28 @@
   {
     "lab": 9,
     "program": "2/Lab9",
+    "scenario": "Максимальный массив N равно 100",
+    "inputs": [
+      "100",
+      "-100 100"
+    ],
+    "label": "Lab9 — Максимальный массив N равно 100 — продолжение 3",
+    "image": "2/reports/screenshots/actual/2_Lab9_Максимальный_массив_N_равно_100_page_3.png"
+  },
+  {
+    "lab": 9,
+    "program": "2/Lab9",
+    "scenario": "Максимальный массив N равно 100",
+    "inputs": [
+      "100",
+      "-100 100"
+    ],
+    "label": "Lab9 — Максимальный массив N равно 100 — продолжение 4",
+    "image": "2/reports/screenshots/actual/2_Lab9_Максимальный_массив_N_равно_100_page_4.png"
+  },
+  {
+    "lab": 9,
+    "program": "2/Lab9",
     "scenario": "Одинаковые элементы a равно b",
     "inputs": [
       "10",
@@ -585,6 +750,17 @@
   {
     "lab": 9,
     "program": "2/Lab9",
+    "scenario": "Одинаковые элементы a равно b",
+    "inputs": [
+      "10",
+      "7 7"
+    ],
+    "label": "Lab9 — Одинаковые элементы a равно b — продолжение 2",
+    "image": "2/reports/screenshots/actual/2_Lab9_Одинаковые_элементы_a_равно_b_page_2.png"
+  },
+  {
+    "lab": 9,
+    "program": "2/Lab9",
     "scenario": "Автоматическая перестановка границ",
     "inputs": [
       "10",
@@ -592,6 +768,17 @@
     ],
     "label": "Lab9 — Автоматическая перестановка границ",
     "image": "2/reports/screenshots/actual/2_Lab9_Автоматическая_перестановка_границ_page_1.png"
+  },
+  {
+    "lab": 9,
+    "program": "2/Lab9",
+    "scenario": "Автоматическая перестановка границ",
+    "inputs": [
+      "10",
+      "10 -10"
+    ],
+    "label": "Lab9 — Автоматическая перестановка границ — продолжение 2",
+    "image": "2/reports/screenshots/actual/2_Lab9_Автоматическая_перестановка_границ_page_2.png"
   },
   {
     "lab": 9,
