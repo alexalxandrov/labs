@@ -55,15 +55,15 @@ def safe_name(value):
     return re.sub(r"[^A-Za-zА-Яа-я0-9_-]+", "_", value.strip()).strip("_") or "test"
 
 def wait_window(title, process):
-    for _ in range(120):
-        if process.poll() is not None:
-            raise RuntimeError(f"Окно {title} закрылось до снимка.")
+    for attempt in range(120):
         found = subprocess.run(["xdotool", "search", "--onlyvisible", "--name", title],
                                text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         if found.returncode == 0 and found.stdout.strip():
             return found.stdout.strip().splitlines()[-1]
+        if process.poll() is not None and attempt >= 30:
+            raise RuntimeError(f"Окно {title} не появилось; xterm завершился с кодом {process.returncode}.")
         time.sleep(0.1)
-    raise RuntimeError(f"Не найдено окно {title}.")
+    raise RuntimeError(f"Не найдено окно {title}; xterm exit code: {process.poll()}.")
 
 def shot(window_id, path):
     run(["import", "-window", window_id, str(path)], stdout=subprocess.DEVNULL)
