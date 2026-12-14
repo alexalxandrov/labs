@@ -85,10 +85,10 @@ def check_source_code():
         if "нажмите любую клавишу для завершения программы" not in text or "std::cin" not in text:
             fail(f"нет кроссплатформенного ожидания ввода: {path.relative_to(ROOT)}")
     qt = (LAB_ROOT / "Lab1" / "QtCreator" / "main.cpp").read_text(encoding="utf-8")
-    if "БКС2601-04" not in qt or "БКС-2604" in qt:
+    if "БКС-2604" not in qt or "БКС2601-04" in qt:
         fail("группа в Qt-приложении отличается от титульных листов")
     lab1 = (LAB_ROOT / "Lab1" / "main.cpp").read_text(encoding="utf-8")
-    if "БКС2601-04" not in lab1:
+    if "БКС-2604" not in lab1 or "БКС2601-04" in lab1:
         fail("группа в консольном приложении ЛР1 не совпадает с титульным листом")
 
     array_code = (LAB_ROOT / "Lab9" / "ArrayFunctions.cpp").read_text(encoding="utf-8")
@@ -158,7 +158,11 @@ def check_pdfs():
         for phrase in FORBIDDEN_TEXT:
             if phrase.lower() in normalized:
                 fail(f"в {pdf.name} остался устаревший фрагмент: {phrase}")
-        for required in ["Матвеев Олег Игоревич", "БКС2601-04", "Вариант", "Преподаватель"]:
+        if lab == 1 and "gitverse" in normalized:
+            fail("в отчёте ЛР1 не должно быть упоминаний GitVerse")
+        if "бкс2601-04" in normalized:
+            fail(f"в отчёте {pdf.name} осталась старая группа")
+        for required in ["Матвеев Олег Игоревич", "БКС-2604", "Вариант", "Карташов Дмитрий Александрович"]: 
             if required.lower() not in normalized:
                 fail(f"на титульном листе {pdf.name} отсутствует {required}")
         image_count = sum(len(page.get_images(full=True)) for page in doc)
