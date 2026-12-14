@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import shlex
-import json
 import os
 import re
 import shutil
@@ -108,7 +108,7 @@ def ensure_x_session():
     os.execvp(
         wrapper,
         [
-            wrapper, "-a", "-s", "-screen 0 1440x900x24 -ac -nolisten tcp",
+            wrapper, "-a", "-s", "-screen 0 1600x900x24 -ac -nolisten tcp",
             sys.executable, str(Path(__file__).resolve()), "--inside-xvfb",
         ],
     )
@@ -237,41 +237,55 @@ def capture_desktop_pages(window_id, log_path, output_stem, terminal_rows=30):
 
     log_text = log_path.read_text(encoding="utf-8", errors="replace")
     line_count = max(1, len(log_text.splitlines()))
-    page_count = min(16, max(1, math.ceil(line_count / (terminal_rows - 3)) + 1))
+    page_count = min(18, max(1, math.ceil(line_count / (terminal_rows - 3)) + 1))
 
     bottom_first = []
     seen = set()
     for page in range(page_count):
         run(["xdotool", "windowactivate", "--sync", window_id])
+        run(["xdotool", "windowraise", window_id])
         time.sleep(0.25)
 
-        temporary = BUILD_DIR / f"{output_stem}_desktop_{page + 1}.png"
-        run(["import", "-window", "root", str(temporary)], stdout=subprocess.DEVNULL)
-        if not temporary.exists() or temporary.stat().st_size < 20000:
-            raise RuntimeError(f"Не создан снимок рабочего стола: {temporary}")
+        desktop_temp = BUILD_DIR / f"{output_stem}_desktop_{page + 1}.png"
+        window_temp = BUILD_DIR / f"{output_stem}_window_{page + 1}.png"
+        run(["import", "-window", "root", str(desktop_temp)], stdout=subprocess.DEVNULL)
+        run(["import", "-window", window_id, str(window_temp)], stdout=subprocess.DEVNULL)
 
-        with Image.open(temporary) as picture:
+        if not desktop_temp.exists() or desktop_temp.stat().st_size < 20000:
+            raise RuntimeError(f"Не создан снимок рабочего стола: {desktop_temp}")
+        if not window_temp.exists() or window_temp.stat().st_size < 10000:
+            raise RuntimeError(f"Не создан снимок окна программы: {window_temp}")
+
+        with Image.open(desktop_temp) as picture:
             if picture.width < 1280 or picture.height < 720:
                 raise RuntimeError(
                     f"Снимок не содержит полноценный рабочий стол: {picture.size}"
                 )
+        with Image.open(window_temp) as picture:
+            if picture.width < 700 or picture.height < 300:
+                raise RuntimeError(
+                    f"Снимок окна слишком мал для чтения: {picture.size}"
+                )
 
-        digest = hashlib.sha256(temporary.read_bytes()).hexdigest()
+        digest = hashlib.sha256(window_temp.read_bytes()).hexdigest()
         if digest in seen:
-            temporary.unlink()
+            desktop_temp.unlink()
+            window_temp.unlink()
             break
         seen.add(digest)
-        bottom_first.append(temporary)
+        bottom_first.append((desktop_temp, window_temp))
 
         if page + 1 < page_count:
             run(["xdotool", "key", "--clearmodifiers", "shift+Prior"])
             time.sleep(0.25)
 
     images = []
-    for page, temporary in enumerate(reversed(bottom_first), start=1):
-        image_path = CAPTURE_DIR / f"{output_stem}_page_{page}.png"
-        temporary.replace(image_path)
-        images.append(image_path)
+    for page, (desktop_temp, window_temp) in enumerate(reversed(bottom_first), start=1):
+        desktop_path = CAPTURE_DIR / f"{output_stem}_desktop_page_{page}.png"
+        window_path = CAPTURE_DIR / f"{output_stem}_window_page_{page}.png"
+        desktop_temp.replace(desktop_path)
+        window_temp.replace(window_path)
+        images.append({"desktop": desktop_path, "window": window_path})
 
     if not images:
         raise RuntimeError(f"Не удалось снять окно программы: {output_stem}")
@@ -331,6 +345,34 @@ def build_all(root):
     return result.stdout
 
 
+def capture_build_log(build_log):
+    source_log = BUILD_DIR / "build.log"
+    display_log = BUILD_DIR / "build_window.log"
+    source_log.write_text(build_log, encoding="utf-8")
+
+    command = "cat " + shlex.quote(str(source_log)) + "; sleep 20"
+    process, window_id = start_program_window(
+        "Сборка CMake и проектов C++", command, display_log
+    )
+    try:
+        wait_for_log_text(
+            display_log,
+            "All available variant 15 projects built successfully.",
+            timeout=60,
+        )
+        return capture_desktop_pages(
+            window_id, display_log, "2_Lab1_CMake_build"
+        )
+    finally:
+        if process.poll() is None:
+            process.terminate()
+            try:
+                process.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=3)
+
+
 def capture_qt(root):
     from PIL import Image
 
@@ -350,13 +392,22 @@ def capture_qt(root):
     try:
         window_id = wait_window("LAB1_HELLO_QT", process)
         run(["xdotool", "windowactivate", "--sync", window_id])
+        run(["xdotool", "windowraise", window_id])
         time.sleep(1.0)
-        image_path = CAPTURE_DIR / "2_Lab1_Qt_GUI.png"
-        run(["import", "-window", "root", str(image_path)], stdout=subprocess.DEVNULL)
-        with Image.open(image_path) as picture:
+
+        desktop_path = CAPTURE_DIR / "2_Lab1_Qt_GUI_desktop.png"
+        window_path = CAPTURE_DIR / "2_Lab1_Qt_GUI_window.png"
+        run(["import", "-window", "root", str(desktop_path)], stdout=subprocess.DEVNULL)
+        run(["import", "-window", window_id, str(window_path)], stdout=subprocess.DEVNULL)
+
+        with Image.open(desktop_path) as picture:
             if picture.width < 1280 or picture.height < 720:
                 raise RuntimeError("Снимок Qt не содержит полноценный рабочий стол.")
-        return image_path
+        with Image.open(window_path) as picture:
+            if picture.width < 200 or picture.height < 150:
+                raise RuntimeError("Снимок окна Qt слишком мал.")
+
+        return {"desktop": desktop_path, "window": window_path}
     finally:
         if process.poll() is None:
             process.terminate()
@@ -390,21 +441,46 @@ def main():
     render_diagrams(ROOT)
 
     build_log = build_all(ROOT)
-    (BUILD_DIR / "build.log").write_text(build_log, encoding="utf-8")
-    print(build_log)
-
-    qt_image = capture_qt(ROOT)
+    build_images = capture_build_log(build_log)
+    qt_images = capture_qt(ROOT)
     manifest = []
+
+    for index, image_pair in enumerate(build_images):
+        manifest.append(
+            {
+                "lab": 1,
+                "program": "CMake build",
+                "scenario": "Сборка проектов CMake и C++",
+                "inputs": [],
+                "label": "Сборка CMake и проектов C++",
+                "capture_mode": "full-desktop-and-real-window",
+                "image": image_pair["window"].relative_to(ROOT).as_posix(),
+                "desktop_image": image_pair["desktop"].relative_to(ROOT).as_posix(),
+            }
+        )
+
+    manifest.append(
+        {
+            "lab": 1,
+            "program": "Qt Creator",
+            "scenario": "Графическое приложение Hello Qt",
+            "inputs": [],
+            "label": "Окно приложения Qt Widgets",
+            "capture_mode": "full-desktop-and-real-window",
+            "image": qt_images["window"].relative_to(ROOT).as_posix(),
+            "desktop_image": qt_images["desktop"].relative_to(ROOT).as_posix(),
+        }
+    )
 
     for relative_dir, scenarios in SCENARIOS.items():
         binary = ROOT / BINARIES[relative_dir]
         if not binary.exists():
             raise RuntimeError(f"Не найдена собранная программа: {binary}")
-        lab_number = int(re.search(r"Lab(\\d+)", relative_dir).group(1))
+        lab_number = int(re.search(r"Lab(\d+)", relative_dir).group(1))
 
         for scenario in scenarios:
             images = execute_terminal(binary, relative_dir, scenario)
-            for index, image_path in enumerate(images):
+            for index, image_pair in enumerate(images):
                 label = relative_dir.replace("2/", "").replace("/", " — ")
                 label += " — " + scenario["name"]
                 if index:
@@ -416,22 +492,11 @@ def main():
                         "scenario": scenario["name"],
                         "inputs": scenario["inputs"],
                         "label": label,
-                        "capture_mode": "full-desktop",
-                        "image": image_path.relative_to(ROOT).as_posix(),
+                        "capture_mode": "full-desktop-and-real-window",
+                        "image": image_pair["window"].relative_to(ROOT).as_posix(),
+                        "desktop_image": image_pair["desktop"].relative_to(ROOT).as_posix(),
                     }
                 )
-
-    manifest.append(
-        {
-            "lab": 1,
-            "program": "Qt Creator",
-            "scenario": "Графическое приложение Hello Qt",
-            "inputs": [],
-            "label": "Окно приложения Qt Widgets на рабочем столе",
-            "capture_mode": "full-desktop",
-            "image": qt_image.relative_to(ROOT).as_posix(),
-        }
-    )
 
     MANIFEST.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2),
@@ -439,16 +504,15 @@ def main():
     )
 
     screenshot_count = len(list(CAPTURE_DIR.glob("*.png")))
-    expected_minimum = sum(len(items) for items in SCENARIOS.values()) + 1
+    expected_minimum = 2 * (sum(len(items) for items in SCENARIOS.values()) + 2)
     if screenshot_count < expected_minimum:
         raise RuntimeError(
             f"Создано только {screenshot_count} снимков; ожидалось не менее {expected_minimum}."
         )
 
-    print("Все программы собраны и запущены в окнах терминала.")
-    print(f"Создано снимков полного рабочего стола: {screenshot_count}")
+    print("Все программы собраны и запущены в настоящих окнах терминала.")
+    print(f"Создано снимков рабочего стола и окон: {screenshot_count}")
     print(f"Манифест: {MANIFEST.relative_to(ROOT)}")
-
 
 if __name__ == "__main__":
     import atexit
