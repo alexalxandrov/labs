@@ -242,7 +242,7 @@ def capture_desktop_pages(window_id, log_path, output_stem, terminal_rows=30):
 
     log_text = log_path.read_text(encoding="utf-8", errors="replace")
     line_count = max(1, len(log_text.splitlines()))
-    page_count = min(18, max(1, math.ceil(line_count / (terminal_rows - 3)) + 1))
+    page_count = min(24, max(1, math.ceil(line_count / 18) + 2))
 
     bottom_first = []
     seen = set()
